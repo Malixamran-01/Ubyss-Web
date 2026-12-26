@@ -1,0 +1,22 @@
+.dev-hero .split { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+.dev-hero .disc { max-width: 320px; margin-left: auto; }
+.term { margin-top: 56px; overflow: hidden; border-radius: 16px; }
+.term-tabs { display: flex; gap: 4px; padding: 8px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.term-tabs button { min-height: 44px; padding: 0 16px; border-radius: 8px; color: var(--text-2); font-size: 16px; white-space: nowrap; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.term-tabs button:hover { color: var(--text); } .term-tabs [aria-selected="true"] { background: var(--navy-deep); color: var(--text); }
+.term-body { position: relative; min-height: 270px; padding: 28px 28px 32px; }
+.term-body p { max-width: 640px; margin-bottom: 20px; padding-right: 110px; font-size: 17px; }
+.term-body pre { overflow-x: auto; font: 400 15px/1.7 var(--mono); color: #d2d2d6; }
+.term-body .btn { position: absolute; right: 20px; top: 20px; }
+
+.brand-demo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+.swatches { display: flex; gap: 10px; }
+.swatches button { width: 48px; height: 48px; border-radius: 12px; background: var(--c); outline-offset: 3px; }
+.swatches [aria-pressed="true"] { box-shadow: 0 0 0 3px var(--yellow), 0 0 0 6px var(--ink); }
+.signin { padding: 40px 32px; border-radius: 16px; text-align: center; }
+.signin-logo { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 16px; background: var(--c); color: #fff; font: 500 32px var(--display); transition: background-color 300ms var(--ease); }
+.signin-name { min-height: 36px; font-size: 24px; font-weight: 500; overflow-wrap: anywhere; }
+.signin i { display: flex; align-items: center; height: 44px; margin-top: 10px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--raised); font-style: normal; color: var(--text-2); }
+.signin i.go { justify-content: center; border: 0; background: var(--c); color: #fff; font-weight: 500; transition: background-color 300ms var(--ease); }
+.dev-links { justify-self: end; }
+@media (max-width: 900px) { .dev-links { justify-self: start; } .dev-hero .split, .brand-demo { grid-template-columns: minmax(0, 1fr); } .dev-hero .disc { max-width: 200px; margin: 0; } .term-body p { padding-right: 0; } .term-body .btn { position: static; margin-top: 20px; } }

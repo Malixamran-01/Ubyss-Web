@@ -1,0 +1,19 @@
+---
+import { ServerBand } from "../components/ServerBand";
+import Page from "../layouts/Page.astro";
+import { HomeBoard } from "../sections/HomeBoard";
+import { HomeCrew } from "../sections/HomeCrew";
+import { HomeHalves } from "../sections/HomeHalves";
+import { HomeHero } from "../sections/HomeHero";
+import { HomeRules } from "../sections/HomeRules";
+import { HomeSpend } from "../sections/HomeSpend";
+---
+<Page light>
+  <HomeHero client:load />
+  <HomeBoard client:visible />
+  <HomeHalves client:visible />
+  <HomeRules client:visible />
+  <HomeSpend client:visible />
+  <HomeCrew client:visible />
+  <ServerBand client:visible title="Put them to work on your own server" look="cat" />
+</Page>

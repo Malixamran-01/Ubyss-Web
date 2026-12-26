@@ -1,0 +1,43 @@
+.deep-hero { padding-bottom: 88px; background: #0b0b0c; }
+.deeps { position: relative; height: 580px; margin-top: 40px; }
+.deep { position: absolute; left: var(--x); top: var(--y); width: 160px; text-align: center; border-radius: 16px; }
+.deep .disc { width: 144px; margin: 0 auto; }
+.deep-art { position: relative; display: block; }
+.deep-name { display: block; margin-top: 10px; font-weight: 500; color: #8f8f95; transition: color 180ms var(--ease); }
+.deep-does { display: block; font-size: 14px; line-height: 1.4; color: var(--text-2); opacity: 0; transition: opacity 180ms var(--ease); }
+.deep.lit .deep-name { color: var(--text); } .deep.lit .deep-does { opacity: 1; }
+/* The service's own logo pops out beside its mascot, then moves once in a way that suits it. */
+.badge { position: absolute; right: -8px; top: -14px; display: grid; place-items: center; width: 56px; height: 56px; border: 4px solid #0b0b0c; border-radius: 16px; background: #fff; opacity: 0; transform: translate(-28px, 36px) scale(0.3); transition: opacity 160ms var(--ease), transform 300ms var(--ease); }
+.badge svg { width: 30px; height: 30px; overflow: visible; }
+.lit .badge { opacity: 1; transform: none; }
+.lit .badge svg { animation: 900ms var(--ease) 120ms both; }
+.lit .m-spin svg { animation-name: logo-spin; } .lit .m-hop svg { animation-name: logo-hop; } .lit .m-tilt svg { animation-name: logo-tilt; }
+.lit .m-slide svg { animation-name: logo-slide; } .lit .m-fly svg { animation-name: logo-fly; } .lit .m-fold svg { animation-name: logo-fold; }
+@keyframes logo-spin { from { transform: rotate(-270deg) scale(0.6); } }
+@keyframes logo-hop { 0% { transform: translateY(16px); } 35% { transform: translateY(-9px); } 60% { transform: none; } 78% { transform: translateY(-3px); } }
+@keyframes logo-tilt { 0% { transform: scale(0.5); } 30% { transform: rotate(-18deg) scale(1.1); } 60% { transform: rotate(14deg); } 80% { transform: rotate(-6deg); } }
+@keyframes logo-slide { from { transform: translateX(-28px); opacity: 0; } }
+@keyframes logo-fly { from { transform: translate(-30px, 30px) rotate(-30deg) scale(0.4); opacity: 0; } }
+@keyframes logo-fold { 0% { transform: scaleY(0.05); } 60% { transform: scaleY(1.12); } }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.filters .btn { font-weight: 400; padding: 0 16px; }
+.filters .btn[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: start; column-gap: 32px; min-height: 420px; margin-top: 32px; }
+.apps li { display: flex; flex-direction: column; justify-content: center; min-height: 72px; border-bottom: 1px solid rgba(16, 16, 20, 0.14); font-size: 18px; font-weight: 500; }
+.apps span { font-size: 14px; font-weight: 400; color: #55555c; }
+.found { display: flex; align-items: center; gap: 20px; margin-top: 32px; font-size: 17px; }
+.found .disc { flex: none; width: 88px; }
+.plan { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.plan b { font-size: 22px; font-weight: 500; } .plan span { text-align: right; }
+
+.local { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+.checkup { padding: 24px; border-radius: 16px; }
+.checkup li { display: flex; align-items: center; gap: 14px; min-height: 48px; border-top: 1px solid var(--line); color: #8f8f95; transition: color 180ms var(--ease); }
+.checkup li.on { color: var(--text); }
+.checkup li svg { flex: none; }
+.checkup li .mono { margin-left: auto; font-size: 13px; color: var(--text-2); }
+.checkup-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; font-size: 18px; font-weight: 500; }
+
+@media (max-width: 1080px) { .deeps { height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 0; } .deep { position: static; margin: auto; } }
+@media (max-width: 900px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } .local { grid-template-columns: minmax(0, 1fr); } }

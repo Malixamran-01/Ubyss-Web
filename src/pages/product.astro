@@ -1,0 +1,13 @@
+---
+import Page from "../layouts/Page.astro";
+import { ProductAnswer } from "../sections/ProductAnswer";
+import { ProductDive } from "../sections/ProductDive";
+import { ProductLedger } from "../sections/ProductLedger";
+import { ProductReplay } from "../sections/ProductReplay";
+---
+<Page title="Product" description="Follow every step of an AI task, see what it cost and choose where it stops for your approval." footerLook="sunrise">
+  <ProductDive client:load />
+  <ProductLedger client:visible />
+  <ProductReplay client:visible />
+  <ProductAnswer client:visible />
+</Page>

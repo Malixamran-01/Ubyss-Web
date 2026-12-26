@@ -1,0 +1,9 @@
+---
+import Page from "../layouts/Page.astro";
+import { PricingPlans } from "../sections/PricingPlans";
+import { PricingQuestions } from "../sections/PricingQuestions";
+---
+<Page title="Pricing" description="Run Ubyss yourself with no service fee, or ask for an invite to Ubyss Cloud." footerLook="crown">
+  <PricingPlans client:load />
+  <PricingQuestions client:visible />
+</Page>

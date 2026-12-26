@@ -1,0 +1,9 @@
+---
+import Page from "../layouts/Page.astro";
+import { DevelopersHero } from "../sections/DevelopersHero";
+import { DevelopersMore } from "../sections/DevelopersMore";
+---
+<Page title="Developers" description="Call Ubyss workflows from the command line, from other AI apps over MCP, or from a chat box on your site." footerLook="computer">
+  <DevelopersHero client:load />
+  <DevelopersMore client:visible />
+</Page>

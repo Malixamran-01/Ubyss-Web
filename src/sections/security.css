@@ -1,0 +1,15 @@
+.sec-hero .split { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; }
+.rule-groups { display: flex; flex-direction: column; gap: 28px; max-width: 480px; margin-top: 40px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.three button { min-height: 56px; padding: 0 8px; border-radius: 12px; background: rgba(16, 16, 20, 0.1); font-size: 17px; font-weight: 500; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.three button:hover { background: rgba(16, 16, 20, 0.18); }
+.three [aria-pressed="true"], .three [aria-pressed="true"]:hover { background: var(--ink); color: var(--cream); }
+.judge { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.judge .disc { max-width: 380px; }
+.verdict { font: 500 34px/1.2 var(--display); letter-spacing: -0.02em; text-align: center; }
+.trail li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 64px; border-top: 1px solid rgba(255, 244, 222, 0.2); font-size: 18px; }
+.trail .mono { font-size: 14px; color: #c9c3b6; } .trail b { font-weight: 500; }
+.ways-title { margin-top: 104px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin-top: 20px; }
+.ways li { display: flex; align-items: center; min-height: 60px; border-top: 1px solid rgba(255, 244, 222, 0.2); font-size: 18px; }
+@media (max-width: 900px) { .sec-hero .split { grid-template-columns: minmax(0, 1fr); } .sec-hero .poke { max-width: 240px; } .ways { grid-template-columns: minmax(0, 1fr); } }

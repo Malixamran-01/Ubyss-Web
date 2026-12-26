@@ -1,0 +1,15 @@
+---
+import { ServerBand } from "../components/ServerBand";
+import Page from "../layouts/Page.astro";
+import { ConnectionsDeep } from "../sections/ConnectionsDeep";
+import { ConnectionsKinds } from "../sections/ConnectionsKinds";
+import { ConnectionsLocal } from "../sections/ConnectionsLocal";
+import { ConnectionsSearch } from "../sections/ConnectionsSearch";
+---
+<Page title="Connections" description="Connect the models, apps, agents and automations you already use, or run models on your own computer." footerLook="puppy" light>
+  <ConnectionsDeep client:load />
+  <ConnectionsKinds client:visible />
+  <ConnectionsSearch client:visible />
+  <ConnectionsLocal client:visible />
+  <ServerBand client:visible title="Runs on your server, with your keys" />
+</Page>

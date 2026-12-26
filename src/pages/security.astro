@@ -1,0 +1,9 @@
+---
+import Page from "../layouts/Page.astro";
+import { SecurityMore } from "../sections/SecurityMore";
+import { SecurityTop } from "../sections/SecurityTop";
+---
+<Page title="Security" description="Host Ubyss yourself, keep your own keys, and decide what AI may do in each workspace." footerLook="wizard" light>
+  <SecurityTop client:load />
+  <SecurityMore client:visible />
+</Page>

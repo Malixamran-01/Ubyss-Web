@@ -1,0 +1,41 @@
+---
+import "../styles/base.css";
+import "../styles/frame.css";
+import { Footer } from "../components/Footer";
+import { Header } from "../components/Header";
+import { SITE } from "../config";
+import type { LookName } from "../mascot/looks";
+
+interface Props { title?: string; description?: string; footerLook?: LookName; /** The page opens on a dark colour. */ light?: boolean; noindex?: boolean }
+const { title, description = SITE.description, footerLook = "moon", light = false, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: give AI the job, keep the last word`;
+const path = Astro.url.pathname.replace(/(\/|\.html)$/, "") || "/";
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const image = Astro.site && new URL("/share.png", Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1D3A8A" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {image && <meta property="og:image" content={image} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
+  </head>
+  <body>
+    <a href="#main" class="btn cream skip">Skip to content</a>
+    <Header client:load path={path} light={light} />
+    <main id="main"><slot /></main>
+    <Footer client:visible look={footerLook} />
+  </body>
+</html>

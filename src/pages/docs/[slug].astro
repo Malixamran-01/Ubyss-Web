@@ -1,0 +1,48 @@
+---
+import "../../sections/docs.css";
+import { getEntry, render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import { GROUPS, guides } from "../../lib/guides";
+
+export async function getStaticPaths() {
+  const all = await guides();
+  return all.map((guide, i) => ({ params: { slug: guide.slug }, props: { guide, all, before: all[i - 1], after: all[i + 1] } }));
+}
+const { guide, all, before, after } = Astro.props;
+const { Content } = await render((await getEntry("docs", guide.slug))!);
+---
+<Page title={guide.title} description={guide.summary} footerLook={guide.look}>
+  <div class="wrap guide-page">
+    <nav class="guide-nav" aria-label="Guides">
+      <a href="/docs">All guides</a>
+      {GROUPS.map((group) => <><h2>{group}</h2>{all.filter((g) => g.group === group).map((g) => <a href={`/docs/${g.slug}`} aria-current={g.slug === guide.slug ? "page" : undefined}>{g.title}</a>)}</>)}
+    </nav>
+    <article class="guide">
+      <h1>{guide.title}</h1>
+      <div class="guide-text"><Content /></div>
+      <div class="guide-ends">
+        {before && <a class="btn pale" href={`/docs/${before.slug}`}>{before.title}</a>}
+        {after ? <a class="btn navy" href={`/docs/${after.slug}`}>{after.title}</a> : <a class="btn navy" href="/docs">All guides</a>}
+      </div>
+    </article>
+  </div>
+</Page>
+
+<script>
+  // Gives every code block its own copy button.
+  document.querySelectorAll<HTMLPreElement>(".guide-text pre").forEach((pre) => {
+    const box = document.createElement("div");
+    box.className = "code";
+    pre.replaceWith(box);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn dark";
+    button.innerHTML = '<span aria-live="polite">Copy</span>';
+    const label = button.firstElementChild!;
+    button.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(pre.innerText.trim()); label.textContent = "Copied"; } catch { label.textContent = "Can’t copy"; }
+      setTimeout(() => { label.textContent = "Copy"; }, 1800);
+    });
+    box.append(pre, button);
+  });
+</script>

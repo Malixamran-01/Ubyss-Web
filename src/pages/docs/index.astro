@@ -1,0 +1,8 @@
+---
+import Page from "../../layouts/Page.astro";
+import { GROUPS, guides } from "../../lib/guides";
+import { DocsIndex } from "../../sections/DocsIndex";
+---
+<Page title="Docs" description="Install Ubyss, connect a model, build a workflow and run it for a team." footerLook="detective">
+  <DocsIndex client:load guides={await guides()} groups={GROUPS} />
+</Page>

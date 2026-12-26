@@ -1,0 +1,7 @@
+---
+import { Notice } from "../components/Notice";
+import Page from "../layouts/Page.astro";
+---
+<Page title="Page not found" noindex light>
+  <Notice client:load title="Nothing down here" text="This page doesn’t exist, or it has moved" look="detective"><a href="/" class="btn cream big">Go home</a><a href="/docs" class="btn text big">Search the docs</a></Notice>
+</Page>
