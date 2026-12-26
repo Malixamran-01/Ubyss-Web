@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 import type { LookName } from "../mascot/looks";
 
-export const GROUPS = ["Start here", "Build", "Run"] as const;
+export { GROUPS } from "./groups";
 export interface Guide { slug: string; title: string; summary: string; group: string; look: LookName; words: string }
 
 /** Every guide, in reading order. */

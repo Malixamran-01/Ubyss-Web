@@ -52,7 +52,7 @@ export function Companion() {
       if (far < bestFar) { best = el; bestFar = far; }
     }
     // The corner is free unless the wall of mascots or the footer, which has its own, reaches it.
-    const free = () => vw >= 1440 && window.scrollY > 240 && !trip.busy.some((el) => { const r = el.getBoundingClientRect(); return r.top < vh - 20 && r.bottom > vh - 130; });
+    const free = () => vw >= 1440 && window.scrollY > vh * 0.9 && !trip.busy.some((el) => { const r = el.getBoundingClientRect(); return r.top < vh - 20 && r.bottom > vh - 130; });
     const to = best ?? (free() ? "corner" : null);
     const aim: Spot = best ? spotOf(best)! : to === "corner" ? { x: vw - 62, y: vh - 14, w: 84, disc: 1 } : { ...trip.now, y: vh + 160, disc: 0 };
 

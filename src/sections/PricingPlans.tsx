@@ -36,7 +36,7 @@ export function PricingPlans() {
           <PlanTabs plan={plan} onPick={setPlan} />
           <div className="podium">{PLANS.map((p, i) => (
             <article key={p.name} className={i === plan ? "" : "off"}><Mascot look={p.look} viewBox="-14 -2 140 152" />
-              <div className={`tier ${i === 3 ? "main" : ""}`} style={{ "--h": `${p.height}px` } as React.CSSProperties}><h2>{p.name}</h2><div className="tier-price">{p.price}</div><div className="tier-for">{p.who}</div><ul>{p.gives.map((g) => <li key={g}>{g}</li>)}</ul><a href={p.href} className="btn cream">{p.button}</a></div>
+              <div className={`tier ${i === 3 ? "main" : ""}`} style={{ "--h": `${p.height}px`, "--step": i } as React.CSSProperties}><h2>{p.name}</h2><div className="tier-price">{p.price}</div><div className="tier-for">{p.who}</div><ul>{p.gives.map((g) => <li key={g}>{g}</li>)}</ul><a href={p.href} className="btn cream">{p.button}</a></div>
             </article>
           ))}</div>
         </div>

@@ -1,6 +1,7 @@
 ---
 import "../../sections/docs.css";
 import { getEntry, render } from "astro:content";
+import { DocsSearch } from "../../components/DocsSearch";
 import Page from "../../layouts/Page.astro";
 import { GROUPS, guides } from "../../lib/guides";
 
@@ -9,15 +10,34 @@ export async function getStaticPaths() {
   return all.map((guide, i) => ({ params: { slug: guide.slug }, props: { guide, all, before: all[i - 1], after: all[i + 1] } }));
 }
 const { guide, all, before, after } = Astro.props;
-const { Content } = await render((await getEntry("docs", guide.slug))!);
+const { Content, headings } = await render((await getEntry("docs", guide.slug))!);
+const long = headings.length > 1;
 ---
 <Page title={guide.title} description={guide.summary} footerLook={guide.look}>
-  <div class="wrap guide-page">
-    <nav class="guide-nav" aria-label="Guides">
-      <a href="/docs">All guides</a>
-      {GROUPS.map((group) => <><h2>{group}</h2>{all.filter((g) => g.group === group).map((g) => <a href={`/docs/${g.slug}`} aria-current={g.slug === guide.slug ? "page" : undefined}>{g.title}</a>)}</>)}
-    </nav>
+  <div class:list={["wrap", "guide-page", { long }]}>
+    <aside class="guide-side">
+      <DocsSearch client:load />
+      <details class="guide-menu">
+        <summary>{guide.group}</summary>
+        <nav class="guide-nav" aria-label="Guides">
+          <a class="guide-all" href="/docs">All guides</a>
+          {GROUPS.map((group) => (
+            <details open={group === guide.group}>
+              <summary>{group}</summary>
+              {all.filter((g) => g.group === group).map((g) => <a href={`/docs/${g.slug}`} aria-current={g.slug === guide.slug ? "page" : undefined}>{g.title}</a>)}
+            </details>
+          ))}
+        </nav>
+      </details>
+    </aside>
+    {long && (
+      <details class="guide-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">{headings.map((h) => <a href={`#${h.slug}`} class:list={[{ deep: h.depth > 2 }]}>{h.text}</a>)}</nav>
+      </details>
+    )}
     <article class="guide">
+      <p class="guide-crumb"><a href="/docs">Docs</a><span aria-hidden="true">/</span>{guide.group}</p>
       <h1>{guide.title}</h1>
       <div class="guide-text"><Content /></div>
       <div class="guide-ends">
@@ -45,4 +65,34 @@ const { Content } = await render((await getEntry("docs", guide.slug))!);
     });
     box.append(pre, button);
   });
+
+  // On phones a table reads as a list, so the third column says what it is.
+  document.querySelectorAll<HTMLTableElement>(".guide-text table").forEach((table) => {
+    const heads = [...table.querySelectorAll("th")];
+    if (heads.length === 3) table.querySelectorAll<HTMLElement>("td:nth-child(3)").forEach((td) => { if (td.textContent) td.dataset.label = heads[2]!.textContent ?? ""; });
+  });
+
+  // Brings the open guide into view in a long menu.
+  const menu = document.querySelector<HTMLElement>(".guide-nav");
+  const here = menu?.querySelector<HTMLElement>("[aria-current]");
+  if (menu && here && menu.scrollHeight > menu.clientHeight) menu.scrollTop = here.offsetTop - menu.clientHeight / 2;
+
+  // On small screens, choosing a heading closes the list again.
+  const toc = document.querySelector<HTMLDetailsElement>(".guide-toc");
+  toc?.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) toc.open = false; });
+
+  // Marks the heading being read.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>(".guide-toc a")].map((a) => [a.hash.slice(1), a]));
+  const heads = [...document.querySelectorAll<HTMLElement>(".guide-text :is(h2, h3)[id]")];
+  let marked: HTMLAnchorElement | undefined;
+  const mark = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const now = end ? heads.at(-1) : heads.filter((h) => h.getBoundingClientRect().top < 140).at(-1);
+    const link = now && links.get(now.id);
+    if (link === marked) return;
+    marked?.removeAttribute("aria-current");
+    link?.setAttribute("aria-current", "true");
+    marked = link;
+  };
+  if (links.size) { mark(); addEventListener("scroll", mark, { passive: true }); }
 </script>

@@ -1,51 +1,63 @@
 ---
-title: Use the command line
-summary: Run tasks and move workflows from a terminal
-group: Build
-order: 6
+title: "The command line"
+summary: "Run tasks and move workspaces from a terminal"
+group: "Developers"
+order: 702
 look: computer
-words: cli script token login run export import git ci check
+words: "cli terminal command script ci export import token"
 ---
 
-The `ubyss` command comes with the project and needs Node 22. Run this in the project folder to put it on your path.
+The `ubyss` command starts tasks, moves workspaces between servers and runs the security check. It needs Node 22 and an access token.
+
+## Install
+
+It comes with the project. In the project folder:
 
 ```sh
 npm link -w apps/cli
 ```
 
-Create a token in **Settings**, **Access tokens**. It can never do more than your own role.
+## Sign in
+
+Make a token in **Settings**, **Access tokens**, then:
 
 ```sh
-ubyss login --url http://localhost:8787 --token <token>
+ubyss login --url https://ubyss.example.com --token cnc_…
 ```
 
-## Run a task
+The address and token are saved for your user in `~/.ubyss/cli.json`. In a build, set `UBYSS_URL` and `UBYSS_TOKEN` instead. They win over the saved ones.
 
-`--wait` holds until the task ends.
+## Run a task
 
 ```sh
 ubyss run "Research Brief" research-brief --brief topic="Water" --wait
 ```
 
-## Move a workflow
+Repeat `--brief` for each field, or put them all in a JSON file with `--brief-file`. `--wait` follows the task to its end.
 
-```sh
-ubyss export "Research Brief" --out research.json
-ubyss import research.json --name "Research copy"
-```
+## Commands
 
-## Keep workflows in Git
+| Command | What it does |
+| --- | --- |
+| `ubyss whoami` | Shows who the token belongs to |
+| `ubyss workspaces` | Lists workspaces |
+| `ubyss run <workspace> <task-type>` | Starts a task |
+| `ubyss task <task-id>` | Shows a task's status, cost and result |
+| `ubyss export <workspace> --out <file>` | Saves a workspace to a file, without secrets |
+| `ubyss import <file> --name <name>` | Makes a workspace from a file |
+| `ubyss check --fail-on high` | Runs the security check. It exits with 1 when it finds something at that level |
+| `ubyss git status` | Shows what differs from Git |
+| `ubyss git push -m "message"` | Sends your changes to Git |
+| `ubyss git pull` | Brings changes in from Git |
 
-```sh
-ubyss git status
-ubyss git push -m "Tighten the review step"
-ubyss git pull
-```
+Add `--json` to any command to get the answer as JSON. A workspace can be its name or its ID.
 
-## Check security in CI
+## In a build
 
-This fails the build when it finds something at that level or above.
-
-```sh
-ubyss check --fail-on high
+```yaml
+- name: Security check
+  run: node apps/cli/ubyss.mjs check --fail-on high
+  env:
+    UBYSS_URL: https://ubyss.example.com
+    UBYSS_TOKEN: ${{ secrets.UBYSS_TOKEN }}
 ```

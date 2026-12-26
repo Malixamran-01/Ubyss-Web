@@ -30,10 +30,10 @@ export function WorkflowStack() {
           <p className="lead">Each block is one step in a workflow. Save it, and anyone on the team can run it again</p>
           <div className="kinds" role="group" aria-label="Add a step">
             {KINDS.map((k, i) => <button key={k.name} type="button" className="kind" disabled={full} onClick={() => change([...stack, i])}><b>{k.name}</b><span>{k.does}</span></button>)}
-          </div>
-          <div className="row" style={{ marginTop: 16 }}>
+            <div className="row kinds-more">
             <button type="button" className="btn cream" disabled={stack.length < 2} onClick={() => change(stack.slice(0, -1))}>Take one off</button>
             <span aria-live="polite">{full ? "8 steps, the most this demo holds" : `${stack.length} ${stack.length === 1 ? "step" : "steps"}${stack.includes(APPROVAL) ? "" : ", no approval yet"}`}</span>
+            </div>
           </div>
         </div>
         <div className="tower" style={{ "--n": stack.length } as React.CSSProperties}>

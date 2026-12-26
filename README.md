@@ -20,9 +20,11 @@ Set `SITE_URL` to the real address when you build for the public (see `.env.exam
 | Change | File |
 | --- | --- |
 | Prices, menus, "coming soon" messages | `src/config.ts` |
-| A guide in Docs | a Markdown file in `src/content/docs` |
+| A guide in Docs | a Markdown file in `src/content/docs`. `group` and `order` place it, and the search reads its text by itself |
+| The sections of Docs | `src/lib/groups.ts` |
 | A page | `src/pages`, made of the parts in `src/sections` |
 | Colours, type, buttons | `src/styles/base.css` |
+| How each page's opening section fits one screen | `src/styles/stage.css` |
 | The mascot and its costumes | `src/mascot` |
 | Scroll scenes, the mascot that follows, and where it stands (`Perch`) | `src/scroll` |
 | Screenshots of the app, all with made-up data | `public/shots`, listed in `src/scroll/Shot.tsx` |

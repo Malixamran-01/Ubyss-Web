@@ -2,6 +2,7 @@
 .stack-hero .split > :first-child { padding-bottom: 72px; }
 .stack-hero .h1 { font-size: clamp(42px, 6.4vw, 92px); }
 .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 32px; }
+.kinds-more { grid-column: 1 / -1; margin-top: 8px; }
 .kind { min-height: 64px; padding: 9px 16px; border-radius: 12px; background: var(--ink); color: var(--cream); text-align: left; transition: background-color 160ms var(--ease); }
 .kind:not(:disabled):hover { background: #2a2a2f; }
 .kind:disabled { opacity: 0.55; }

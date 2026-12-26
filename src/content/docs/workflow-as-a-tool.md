@@ -1,26 +1,58 @@
 ---
-title: Offer a workflow as a tool
-summary: Let other AI apps call it over MCP
-group: Build
-order: 7
-look: dino
-words: mcp claude code codex agent tool http bearer
+title: "Offer a workflow as a tool"
+summary: "Let Claude, ChatGPT or your code call it"
+group: "Developers"
+order: 703
+look: wizard
+words: "mcp tool claude desktop server offer expose streamable http"
 ---
 
-Any app that speaks MCP can call a workflow you offer. It sees the workflow as one tool, and the task it starts follows your rules and budget.
+Any workflow can be a tool that other AI apps call through MCP, an open standard for connecting tools. Your budgets, rules and approvals still apply to each call.
 
-1. Open the workflow and turn on **Offer as an MCP tool**
-2. Create a token in **Settings**, **Access tokens**
-3. Add this address to the other app, with your own address and workspace ID
+## Turn it on
 
-```text
-https://ubyss.example.com/v1/mcp/<workspace>
-```
-
-The transport is Streamable HTTP. Send the token with each request.
+1. Open the workflow in the editor
+2. In its settings, turn on **Offer as an MCP tool**
+3. Copy the address
 
 ```text
-Authorization: Bearer <token>
+https://ubyss.example.com/v1/mcp/<workspace>/<workflow>
 ```
 
-The person who made the token needs permission to start tasks in that workspace.
+Leave off the last part to offer every workflow in the workspace that has it turned on.
+
+## Connect a client
+
+The client signs in with an access token that may run tasks.
+
+In Claude Code:
+
+```sh
+claude mcp add --transport http tides https://ubyss.example.com/v1/mcp/<workspace> \
+  --header "Authorization: Bearer cnc_…"
+```
+
+In a client with a settings file:
+
+```json
+{
+  "mcpServers": {
+    "tides": {
+      "type": "http",
+      "url": "https://ubyss.example.com/v1/mcp/<workspace>",
+      "headers": { "Authorization": "Bearer cnc_…" }
+    }
+  }
+}
+```
+
+An app that runs in the cloud can't reach `localhost`. It needs your Ubyss to have a public HTTPS address.
+
+## How calls work
+
+- The brief's fields become the tool's inputs, so give them clear names and help text
+- The description of the workflow tells the client when to use it
+- A call waits up to 50 seconds for the result
+- When a task takes longer, the client gets its ID and reads the result later with `get_task`
+
+If the workflow stops for an approval, the call gives back the ID and the task waits for a person.

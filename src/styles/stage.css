@@ -1,0 +1,86 @@
+/*
+  Opening sections fill one screen on tablets and up, and everything in them is sized from the screen's height, so
+  nothing is cut off. `--s` is 1% of that height, between a 600 px and a 920 px screen. `main` keeps these rules
+  ahead of each section's own file. Phones have their own layout there.
+*/
+@media (min-width: 901px) {
+  main { --stage: clamp(600px, 100vh, 920px); --s: calc(var(--stage) / 100); }
+  @supports (height: 1svh) { main { --stage: clamp(600px, 100svh, 920px); } }
+  main .hero { display: flex; flex-direction: column; justify-content: center; min-height: var(--stage); padding: 96px 0 calc(var(--s) * 4); }
+  main .hero > .wrap { width: 100%; }
+  main .hero .h1, main .dive-top .h1 { font-size: min(6vw, var(--s) * 11.4, 92px); line-height: 0.96; }
+  main .hero .h1 + .lead { margin-top: calc(var(--s) * 2.4); }
+
+  /* Product */
+  main .dive-top { height: var(--stage); }
+  main .dive-top > .wrap { height: 100%; }
+  main .dive-top .dive-copy { height: 100%; padding-top: 72px; }
+  main .bell-col > div { width: min(400px, 34vw, var(--s) * 54); padding-top: calc(var(--s) * 17); }
+  main .bell { width: 100%; top: calc(var(--s) * 13); }
+
+  /* Workflows */
+  main .stack-hero { padding-bottom: 0; }
+  main .stack-hero .split { flex: 1; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: stretch; }
+  main .stack-hero .split > :first-child { align-self: center; padding-bottom: calc(var(--s) * 4); }
+  main .stack-hero .kinds { margin-top: calc(var(--s) * 3.4); }
+  main .stack-hero .kind { min-height: calc(var(--s) * 8.6); padding: 4px 14px; line-height: 1.35; }
+  main .tower { --block: calc(var(--s) * 6); height: auto; }
+  main .tower li { height: calc(var(--block) + 3px); }
+  main .tower-top { width: calc(var(--s) * 27); margin-left: calc(var(--s) * -12.3); }
+
+  /* Use cases */
+  main .teams { margin-top: calc(var(--s) * 3.6); }
+  main .day { margin-top: calc(var(--s) * 4); }
+  main .day p { font-size: clamp(18px, var(--s) * 2.8, 21px); }
+  main .day-card { padding: calc(var(--s) * 3) 24px; }
+  main .day-card p { min-height: 4.2em; }
+  main .team-giant { bottom: calc(var(--s) * -7); width: min(34vw, var(--s) * 60); }
+
+  /* Developers */
+  main .dev-hero .split { grid-template-columns: minmax(0, 1fr) calc(var(--s) * 32); align-items: center; gap: 32px; }
+  main .dev-hero .disc { max-width: none; }
+  main .term { margin-top: calc(var(--s) * 3.6); }
+  main .term-body { min-height: 212px; padding: calc(var(--s) * 3) 28px; }
+
+  /* Pricing */
+  main .price-hero { padding: 86px 0 0; }
+  main .price-hero > .wrap { display: flex; flex: 1; flex-direction: column; }
+  main .price-hero .lead { max-width: none; }
+  main .podium { flex: 1; margin-top: 8px; }
+  main .podium article > svg { width: calc(var(--s) * 13); }
+  main .tier { min-height: calc(var(--s) * 45 + var(--step) * var(--s) * 2.4); padding: calc(var(--s) * 2.6) 22px calc(var(--s) * 3); font-size: 15px; }
+  main .tier h2 { font-size: calc(var(--s) * 4.2); }
+  main .tier-price { margin-top: 2px; font-size: 17px; } main .tier-for { margin-top: 2px; }
+  main .tier ul { margin: calc(var(--s) * 1.4) 0 calc(var(--s) * 2); }
+  main .tier li { padding: calc(var(--s) * 0.6) 0; }
+
+  /* Security, docs, get and the one-message pages */
+  main .hero .poke { justify-self: end; width: min(100%, var(--s) * 60); max-width: calc(var(--s) * 60); }
+  main .sec-hero .h1 { max-width: 6.9em; }
+  main .sec-hero .poke { max-width: calc(var(--s) * 60); }
+  main .docs-hero { min-height: calc(var(--stage) * 0.74); padding-bottom: 0; }
+  main .docs-hero > .wrap { flex: 1; }
+  main .docs-hero .docs-search { margin: calc(var(--s) * 5) 0 calc(var(--s) * 9); }
+  main .get-hero .picker-list { margin-top: calc(var(--s) * 4); }
+  main .get-hero .pick { min-height: calc(var(--s) * 8); }
+  main .get-hero .picker-stage { gap: calc(var(--s) * 2.4); }
+  main .get-hero .picker-stage .disc { max-width: calc(var(--s) * 42); }
+}
+/* The step names need three columns of room; narrower screens keep two and drop the hints. */
+@media (min-width: 1181px) { main .stack-hero .kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); } main .kinds-more { grid-column: span 2; margin: 0; } }
+@media (min-width: 901px) and (max-width: 1180px) { main .stack-hero .kind span { display: none; } main .stack-hero .kind { min-height: calc(var(--s) * 7); } }
+@media (min-width: 901px) and (max-width: 1000px) { main .podium { flex: none; padding-bottom: 40px; } main .tier { border-radius: 16px; } }
+
+/* Connections: the field of mascots takes whatever the heading leaves. */
+@media (min-width: 901px) {
+  main .deep-hero .h1 { max-width: none; font-size: min(5.6vw, var(--s) * 10, 84px); }
+  main .deeps { margin-top: calc(var(--s) * 3); }
+  main .deep .disc { width: calc(var(--s) * 17.5); }
+}
+@media (min-width: 1081px) {
+  main .deep-hero > .wrap { display: flex; flex: 1; flex-direction: column; }
+  main .deep-hero .h1 { white-space: nowrap; }
+  main .deeps { flex: 1; height: auto; }
+  main .deep { top: calc(var(--y) * 1.02); }
+}
+@media (min-width: 901px) and (max-width: 1080px) { main .deeps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 0; } main .deep { width: 100%; } }
