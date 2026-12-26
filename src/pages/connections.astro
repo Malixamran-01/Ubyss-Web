@@ -1,6 +1,7 @@
 ---
 import { ServerBand } from "../components/ServerBand";
 import Page from "../layouts/Page.astro";
+import { ShotBand } from "../scroll/ShotBand";
 import { ConnectionsDeep } from "../sections/ConnectionsDeep";
 import { ConnectionsKinds } from "../sections/ConnectionsKinds";
 import { ConnectionsLocal } from "../sections/ConnectionsLocal";
@@ -10,6 +11,7 @@ import { ConnectionsSearch } from "../sections/ConnectionsSearch";
   <ConnectionsDeep client:load />
   <ConnectionsKinds client:visible />
   <ConnectionsSearch client:visible />
+  <ShotBand client:visible title="Browse the shelf in the app" text="Search by name or by shelf, add your key, and test the connection before a workflow uses it" shot="catalogue" ground="mint" look="fox" />
   <ConnectionsLocal client:visible />
   <ServerBand client:visible title="Runs on your server, with your keys" />
 </Page>

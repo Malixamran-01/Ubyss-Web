@@ -5,11 +5,15 @@ import { HomeBoard } from "../sections/HomeBoard";
 import { HomeCrew } from "../sections/HomeCrew";
 import { HomeHalves } from "../sections/HomeHalves";
 import { HomeHero } from "../sections/HomeHero";
+import { HomeJobs } from "../sections/HomeJobs";
 import { HomeRules } from "../sections/HomeRules";
 import { HomeSpend } from "../sections/HomeSpend";
+import { HomeStory } from "../sections/HomeStory";
 ---
 <Page light>
   <HomeHero client:load />
+  <HomeStory client:load />
+  <HomeJobs client:visible />
   <HomeBoard client:visible />
   <HomeHalves client:visible />
   <HomeRules client:visible />

@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
+import { ShotBand } from "../scroll/ShotBand";
 import { ProductAnswer } from "../sections/ProductAnswer";
 import { ProductDive } from "../sections/ProductDive";
 import { ProductLedger } from "../sections/ProductLedger";
@@ -9,5 +10,6 @@ import { ProductReplay } from "../sections/ProductReplay";
   <ProductDive client:load />
   <ProductLedger client:visible />
   <ProductReplay client:visible />
+  <ShotBand client:visible title="The whole task on one map" text="Pick any step to read what went in, what came out and what it cost. Approve the last one from the same place" shot="map" ground="yellow" look="astronaut" />
   <ProductAnswer client:visible />
 </Page>

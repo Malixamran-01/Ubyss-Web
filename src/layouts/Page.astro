@@ -4,6 +4,7 @@ import "../styles/frame.css";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { SITE } from "../config";
+import { Companion } from "../scroll/Companion";
 import type { LookName } from "../mascot/looks";
 
 interface Props { title?: string; description?: string; footerLook?: LookName; /** The page opens on a dark colour. */ light?: boolean; noindex?: boolean }
@@ -36,6 +37,7 @@ const image = Astro.site && new URL("/share.png", Astro.site);
     <a href="#main" class="btn cream skip">Skip to content</a>
     <Header client:load path={path} light={light} />
     <main id="main"><slot /></main>
+    <Companion client:load />
     <Footer client:visible look={footerLook} />
   </body>
 </html>

@@ -1,7 +1,8 @@
 import "./home.css";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { LookName } from "../mascot/looks";
 import { Mascot } from "../mascot/Mascot";
+import { useProgress } from "../scroll/useProgress";
 
 const TEAMS: { name: string; spent: number; look: LookName }[] = [
   { name: "Research", spent: 18.4, look: "detective" }, { name: "Support", spent: 12.1, look: "headphones" }, { name: "Content", spent: 6.3, look: "beret" },
@@ -12,8 +13,10 @@ const rise = (dollars: number) => ({ transform: `translateY(calc(${-dollars} * v
 
 export function HomeSpend() {
   const [limit, setLimit] = useState(20);
+  const section = useRef<HTMLElement>(null);
+  useProgress(section, "passing");
   return (
-    <section className="band bg-yellow spend">
+    <section ref={section} className="band bg-yellow spend">
       <div className="wrap">
         <div className="split">
           <div><h2 className="h2">Draw the line on spending</h2><p className="lead">Ubyss checks the likely cost before each step and stops at your limit. Calls with no price set are marked, so you can add one</p></div>

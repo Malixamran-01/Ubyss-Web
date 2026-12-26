@@ -1,10 +1,14 @@
 import "./home.css";
+import { useRef } from "react";
 import { Mascot } from "../mascot/Mascot";
+import { useProgress } from "../scroll/useProgress";
 
 /** The two sides of Ubyss: where the work is built, and where it is watched. */
 export function HomeHalves() {
+  const halves = useRef<HTMLDivElement>(null);
+  useProgress(halves, "passing");
   return (
-    <div className="halves">
+    <div ref={halves} className="halves">
       <section className="half bg-coral">
         <h2 className="h2">One half is a workshop</h2>
         <p className="lead">Put steps in order, or describe the job and get a draft. Write, look things up, run code, make pictures, call an app</p>

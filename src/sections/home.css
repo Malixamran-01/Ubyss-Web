@@ -1,28 +1,18 @@
-.home-hero { min-height: 940px; padding: 116px 0 56px; }
-.home-hero .h1 { font-size: clamp(38px, 9vw, 124px); line-height: 0.9; }
-.home-hero .lead { max-width: 500px; font-size: 20px; line-height: 1.5; }
-.home-hero .row { margin-top: 24px; }
-.home-hero .wrap { z-index: 2; }
-.giant { position: absolute; z-index: 1; right: max(32px, calc(50% - 608px)); bottom: -108px; width: clamp(260px, calc(100vw - 740px), 540px); }
-.giant-disc { position: absolute; left: -6.5%; bottom: -12%; width: 121%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
-.giant-wipe { position: absolute; inset: 0; clip-path: circle(0% at 45% 62%); }
-.giant button { position: relative; display: block; width: 100%; }
-.giant svg { width: 100%; }
-.jobs { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; max-width: 600px; margin-top: 44px; }
+.jobs { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 80px; align-items: end; }
+.jobs-text .h2 { max-width: 560px; }
+.job-list { max-width: 340px; margin-top: 36px; }
+.job-stand { position: relative; padding-top: 128px; }
+.job-stand .perch { left: 50%; bottom: calc(100% - 128px); width: 150px; margin-left: -75px; }
 .job { width: 100%; min-height: 44px; margin-top: 4px; padding: 0 14px; border-radius: 8px; font-size: 17px; font-weight: 500; text-align: left; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
-.job:hover { background: rgba(255, 244, 222, 0.12); }
-.job[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.job:hover { background: rgba(16, 16, 20, 0.08); }
+.job[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
 .job-card { padding: 20px; border-radius: 16px; }
 .job-card .btn { width: 100%; margin-top: 14px; }
 .job-card .btn:disabled { opacity: 0.5; }
 .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; color: #8f8f95; transition: color 180ms var(--ease); }
 .line.on { color: var(--text); }
 .line .mono { font-size: 13px; color: var(--text-2); white-space: nowrap; }
-@media (max-width: 900px) {
-  .home-hero { min-height: 0; padding-bottom: 440px; }
-  .jobs { grid-template-columns: minmax(0, 1fr); }
-  .giant { left: 0; right: 0; bottom: -40px; width: 320px; margin: auto; }
-}
+@media (max-width: 900px) { .jobs { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 
 .board { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr) 320px; height: 560px; margin-top: 64px; overflow: hidden; border-radius: 16px; }
 .desk { position: relative; z-index: 0; }
@@ -66,7 +56,7 @@
 .limit { justify-self: end; width: 100%; max-width: 440px; }
 .limit label { display: flex; align-items: baseline; justify-content: space-between; font-size: 17px; font-weight: 500; }
 .limit .mono { font-size: 22px; }
-.chart { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 2vw, 28px); --dollar: 15.5px; height: 560px; margin-top: 40px; }
+.chart { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 2vw, 28px); --dollar: calc(15.5px * min(1, var(--p, 1) * 2.2)); height: 560px; margin-top: 40px; }
 .limit-line { position: absolute; left: 0; right: 0; bottom: 0; border-top: 3px dashed var(--ink); transition: transform 300ms var(--ease); }
 .bar { position: relative; }
 .bar-move { position: absolute; left: 0; right: 0; top: 100%; transition: transform 300ms var(--ease); }
@@ -78,7 +68,7 @@
 @media (max-width: 900px) { .chart { height: 460px; } .bar-body { font-size: 11px; } .bar-body small { display: none; } }
 
 .crew { padding-bottom: 0; }
-.wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 56px; }
+.wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 0; }
 .tile { aspect-ratio: 1; overflow: hidden; }
 .tile:focus-visible { outline-offset: -5px; }
 .tile svg { width: 100%; height: 100%; transition: transform 180ms var(--ease); }
@@ -93,7 +83,18 @@
 .half > svg { width: 260px; margin: auto auto -56px; padding-top: 32px; }
 @media (max-width: 760px) { .halves { grid-template-columns: minmax(0, 1fr); } .half, .half:first-child { padding-left: 24px; } }
 
-/* The hero's sample workflow: each step shows who does it, joined by a line. */
+/* Movement tied to scrolling: `--p` runs from 0 to 1 while a section passes through the screen. */
+.half > svg { transform: translateY(calc(70% * (1 - min(1, var(--p, 1) * 1.9)))); }
+.half .h2 { transform: translateX(calc(-90px * (1 - min(1, var(--p, 1) * 2.4)))); }
+.half + .half .h2 { transform: translateX(calc(90px * (1 - min(1, var(--p, 1) * 2.4)))); }
+.crew { overflow: hidden; }
+.wall { position: relative; width: 116%; margin-left: -8%; }
+.tile { transform: translateX(calc((var(--p, 0.5) - 0.5) * 80%)); }
+@media (min-width: 641px) { .tile:nth-child(n + 8):nth-child(-n + 14) { transform: translateX(calc((var(--p, 0.5) - 0.5) * -80%)); } }
+.crew-walk { position: relative; height: 144px; }
+.crew-walk .perch { left: calc(12% + 66% * var(--p, 0.5)); bottom: 0; width: 104px; }
+
+/* The home page's sample workflow: each step shows who does it, joined by a line. */
 .job-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-weight: 500; }
 .job-top .mono { font-size: 15px; font-weight: 400; }
 .flow { margin-top: 14px; }
@@ -108,15 +109,11 @@
 .mark svg { width: 18px; height: 18px; }
 
 @media (max-width: 640px) {
-  /* The mascot sits on top of the workflow card. */
-  .home-hero.home-hero { display: flex; flex-direction: column; padding: 88px 20px 40px; }
-  .home-hero .wrap { display: contents; }
-  .home-hero .h1 { font-size: clamp(34px, 10.4vw, 46px); line-height: 0.96; }
-  .home-hero .lead { font-size: 17px; }
-  .home-hero .row { margin-top: 18px; }
-  .giant { position: relative; order: 1; right: auto; bottom: auto; width: 168px; height: 146px; margin: 42px auto 0; }
-  .jobs { position: relative; z-index: 2; order: 2; gap: 10px; max-width: none; margin: 0; }
-  .job-card { order: -1; padding: 16px; }
+  .jobs { gap: 8px; }
+  .job-list { max-width: none; margin-top: 20px; }
+  .job-stand { padding-top: 92px; }
+  .job-stand .perch { bottom: calc(100% - 92px); width: 78px; margin-left: -39px; }
+  .job-card { padding: 16px; }
   .job-card .btn { margin-top: 10px; }
   .flow { margin-top: 10px; } .flow li { min-height: 44px; }
   .job-list { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -137,7 +134,7 @@
   .board-total { padding-top: 12px; } .board-total .mono { font-size: 20px; }
 
   .half, .half:first-child { position: relative; min-height: 0; padding: 44px 20px 40px; }
-  .half .h2 { font-size: clamp(29px, 8.2vw, 36px); }
+  .half .h2, .half + .half .h2 { font-size: clamp(29px, 8.2vw, 36px); transform: none; }
   .half .lead { margin-bottom: 22px; }
   .half > svg { position: absolute; right: 8px; bottom: -34px; width: 116px; margin: 0; padding: 0; }
 
@@ -146,11 +143,19 @@
   .rules-art .mail { min-height: 164px; margin: 0; padding: 14px; }
   .mail .row { flex-direction: column; align-items: stretch; }
 
-  .chart { --dollar: 9.5px; height: 326px; margin-top: 12px; gap: 6px; }
+  .chart { --dollar: calc(9.5px * min(1, var(--p, 1) * 2.2)); height: 326px; margin-top: 12px; gap: 6px; }
   .bar-body { padding: 12px 4px; font-size: 12px; text-align: center; }
   .bar-body .mono { font-size: 13px; }
 
   .crew.crew { padding-bottom: 0; }
-  .wall { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 28px; }
+  .wall { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tile:nth-child(n) { transform: translateX(calc((var(--p, 0.5) - 0.5) * 60%)); }
+  .tile:nth-child(n + 6):nth-child(-n + 10) { transform: translateX(calc((var(--p, 0.5) - 0.5) * -60%)); }
+  .crew-walk { height: 84px; } .crew-walk .perch { width: 72px; }
   .tile:nth-child(n + 16) { display: none; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .half > svg, .half .h2.h2, .tile.tile.tile { transform: none; }
+  .chart { --dollar: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) { .chart { --dollar: 9.5px; } }

@@ -24,6 +24,8 @@ Set `SITE_URL` to the real address when you build for the public (see `.env.exam
 | A page | `src/pages`, made of the parts in `src/sections` |
 | Colours, type, buttons | `src/styles/base.css` |
 | The mascot and its costumes | `src/mascot` |
+| Scroll scenes, the mascot that follows, and where it stands (`Perch`) | `src/scroll` |
+| Screenshots of the app, all with made-up data | `public/shots`, listed in `src/scroll/Shot.tsx` |
 | Apps in the Connections search | `src/data/apps.ts` |
 
 ## What is not connected yet

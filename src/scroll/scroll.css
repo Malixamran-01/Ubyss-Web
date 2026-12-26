@@ -1,0 +1,94 @@
+/* Real screens of the app */
+.app-window { position: relative; overflow: hidden; border: 1px solid rgba(237, 237, 237, 0.16); border-radius: 12px; background: #0b0b0c; }
+.app-window img { display: block; width: 100%; height: auto; }
+.perch { position: absolute; bottom: 100%; width: 100px; height: 1px; pointer-events: none; }
+
+/* The mascot that comes along. The box is a point at its feet, so everything grows from the floor. */
+.companion { position: fixed; z-index: 8; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; }
+.companion > svg { position: absolute; left: -50px; bottom: 0; width: 100px; height: 110px; }
+.companion ellipse { pointer-events: auto; cursor: pointer; }
+.companion-disc { position: absolute; left: -58px; bottom: -14px; width: 116px; height: 116px; border-radius: 50%; }
+
+.shot-band { overflow: hidden; }
+.shot-band.shot-band { padding-bottom: 96px; }
+/* Full size once the section is about halfway through the screen. */
+.shot-grow { position: relative; width: min(100%, max(640px, calc((100vh - 190px) * 1.6))); margin: 128px auto 0; transform-origin: 50% 100%; transform: scale(calc(0.8 + 0.2 * min(1, var(--p, 0.5) * 2.4))); }
+.shot-grow .perch { right: 9%; width: 132px; }
+
+.shot-note { margin-top: 16px; font-size: 15px; text-align: center; opacity: 0.75; }
+
+/* Home opens with the app beside the headline, and scrolling brings it to the middle. */
+.scene { position: relative; height: 210vh; }
+.scene-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.scene-copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 100%; padding-top: 72px; }
+.scene-copy .h1 { font-size: clamp(48px, min(6vw, 12.4vh), 84px); line-height: 0.95; }
+.scene-copy .lead { max-width: 440px; font-size: 20px; line-height: 1.5; }
+.scene-copy .row { margin-top: 28px; }
+.scene-window { position: absolute; z-index: 2; right: max(32px, calc(50% - 608px)); top: calc(100px + min(35vh, 350px)); width: min(calc(50vw - 64px), 660px); }
+.scene-window { transform-origin: 0 0; }
+.scene-perch { position: absolute; left: calc(50% - min(33vh, 320px) / 2); bottom: 100%; width: min(33vh, 320px); height: 1px; transform-origin: 50% 100%; }
+.scene-perch .perch { left: 0; bottom: 0; width: 100%; }
+.scene-disc { transform-origin: 50% 100%; position: absolute; z-index: -1; left: 50%; bottom: calc(100% - 9vh); width: min(47vh, 450px); aspect-ratio: 1; margin-left: calc(min(47vh, 450px) / -2); border-radius: 50%; background: var(--coral); }
+.scene-note { position: absolute; z-index: 2; left: 0; right: 0; bottom: 18px; font-size: 15px; text-align: center; opacity: 0; }
+
+/* One task, told by scrolling: the words change on the left and the camera moves on the right. */
+.story { position: relative; height: 420vh; transition: background-color 400ms var(--ease); }
+.story-stage { position: sticky; top: 0; display: flex; align-items: center; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.story-stage .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: center; width: 100%; }
+.story-rail { display: flex; gap: 4px; margin-bottom: 32px; }
+.story-rail span { flex: 1; height: 6px; overflow: hidden; border-radius: 3px; background: rgba(16, 16, 20, 0.16); }
+.story-rail i { display: block; height: 100%; border-radius: 3px; background: var(--ink); transform: translateX(calc(-100% + 100% * clamp(0, var(--p, 0) * 4 - var(--i), 1))); }
+.story-text { display: grid; }
+.story-text > div { grid-area: 1 / 1; opacity: 0; transform: translateY(24px); visibility: hidden; transition: opacity 180ms var(--ease), transform 300ms var(--ease), visibility 0s 180ms; }
+.story-text > .on { opacity: 1; transform: none; visibility: visible; transition-delay: 90ms, 90ms, 0s; }
+.story-text > .past { transform: translateY(-24px); }
+.story-text .h2 { font-size: clamp(34px, 4vw, 58px); }
+.story-window { position: relative; justify-self: end; width: min(100%, calc((100vh - 190px) * 1.6)); margin-top: 72px; }
+.story-window .app-window { aspect-ratio: 1280 / 800; }
+.story-layer { position: absolute; inset: 0; overflow: hidden; background: #0b0b0c; }
+.story-layer picture { display: block; transform-origin: 0 0; }
+.story-window .perch { left: calc(3% + 74% * var(--p, 0)); width: 112px; }
+
+@media (max-width: 900px) {
+  .scene { height: auto; }
+  .scene-stage { position: relative; height: auto; min-height: 0; }
+  .scene-copy { height: auto; padding-top: 112px; }
+  .scene-window { position: relative; right: auto; top: auto; width: min(560px, calc(100% - 40px)); height: 300px; margin: 232px auto 0; }
+  .scene-window .app-window { height: 340px; border-radius: 12px 12px 0 0; }
+  .scene-perch { left: calc(50% - 95px); width: 190px; }
+  .scene-disc { bottom: calc(100% - 64px); width: 270px; margin-left: -135px; }
+  .scene-note { display: none; }
+  .story-stage .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .story-window { justify-self: center; margin-top: 144px; width: min(100%, calc((100vh - 420px) * 1.6)); }
+}
+@media (max-width: 640px) {
+  .shot-band.shot-band { padding-bottom: 32px; }
+  .shot-grow { width: 100%; margin-top: 104px; }
+  .shot-grow .app-window { height: 340px; }
+  .shot-grow .perch { width: 92px; }
+  .shot-band img[src*="catalogue"] { width: 262%; max-width: none; margin-left: -31%; }
+
+  .scene-copy { padding-top: 88px; }
+  .scene-copy .h1 { font-size: clamp(34px, 10.4vw, 46px); }
+  .scene-copy .lead { font-size: 17px; }
+  .scene-copy .row { margin-top: 18px; }
+  .scene-window { height: 250px; margin-top: 146px; }
+  .scene-window .app-window { height: 290px; }
+  .scene-perch { left: calc(50% - 61px); width: 122px; }
+  .scene-disc { bottom: calc(100% - 46px); width: 178px; margin-left: -89px; }
+
+  .story { height: 330vh; }
+  .story-stage { align-items: stretch; min-height: 0; }
+  .story-stage .wrap { display: flex; flex-direction: column; padding-top: 24px; }
+  .story-rail { flex: none; margin-bottom: 18px; }
+  .story-text { flex: none; }
+  .story-text .h2 { font-size: clamp(29px, 8.4vw, 36px); }
+  .story-text .lead { font-size: 16px; }
+  .story-window { flex: 1; width: 100%; min-height: 0; margin-top: 80px; }
+  .story-window .app-window { height: calc(100% - 20px); max-height: calc((100vw - 42px) * 1.4359); aspect-ratio: auto; }
+  .story-window .perch { width: 78px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: auto; }
+  .shot-grow { transform: none; }
+}

@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
+import { ShotBand } from "../scroll/ShotBand";
 import { WorkflowDraft } from "../sections/WorkflowDraft";
 import { WorkflowMedia } from "../sections/WorkflowMedia";
 import { WorkflowReach } from "../sections/WorkflowReach";
@@ -8,6 +9,7 @@ import { WorkflowStarts } from "../sections/WorkflowStarts";
 ---
 <Page title="Workflows" description="Build AI workflows step by step or from a description, test them, and start them on a schedule, an event or a message." footerLook="hardhat">
   <WorkflowStack client:load />
+  <ShotBand client:visible title="Draw the branches yourself" text="Drag steps onto the canvas and join them. The panel beside it holds the model, the instructions and the limits" shot="editor" ground="violet" look="wizard" />
   <WorkflowDraft client:visible />
   <WorkflowMedia client:visible />
   <WorkflowStarts client:visible />

@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
+import { ShotBand } from "../scroll/ShotBand";
 import { UseCasesHero } from "../sections/UseCasesHero";
 import { UseCasesSort } from "../sections/UseCasesSort";
 import { UseCasesTemplates } from "../sections/UseCasesTemplates";
@@ -7,5 +8,6 @@ import { UseCasesTemplates } from "../sections/UseCasesTemplates";
 <Page title="Use cases" description="How research, support, content, developer and operations teams hand work to AI and approve what comes back." footerLook="cat">
   <UseCasesHero client:load />
   <UseCasesSort client:visible />
+  <ShotBand client:visible title="Get back work you can check" text="The finished brief sits beside the list of tasks, with its steps, files and cost one click away" shot="task" ground="sky" look="chef" />
   <UseCasesTemplates client:visible />
 </Page>
