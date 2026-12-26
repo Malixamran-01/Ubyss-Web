@@ -7,7 +7,7 @@ look: bowler
 words: "limits maximum size timeout quota numbers"
 ---
 
-These are the limits built into Ubyss. Your providers have their own.
+These are the limits built into Ubyss. Ubyss Cloud also has [limits for each plan](/docs/cloud-plans), and your providers have their own.
 
 ## Tasks
 
@@ -19,6 +19,7 @@ These are the limits built into Ubyss. Your providers have their own.
 | Items in *Each item* | 100, with up to 10 side by side |
 | The same request | Stops the third time |
 | Files a step can read | 20 files, 30 MB |
+| A model on a connected computer | 30 minutes for one answer |
 | An outside agent or automation | 1 hour by default, up to 7 days |
 | A question to someone outside | 72 hours by default, up to 30 days |
 | A Wait step | Up to a year |

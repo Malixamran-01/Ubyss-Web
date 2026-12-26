@@ -13,7 +13,7 @@ words: "invite member role owner editor runner viewer permission private workspa
 2. Enter their email and choose a role
 3. Send them the link
 
-The link works once, for 7 days. Ubyss shows it only at that moment, so copy it if your server doesn't send email.
+On Ubyss Cloud, your [plan](/docs/cloud-plans) sets how many people can join. The link works once, for 7 days. Ubyss shows it only at that moment, so copy it if your server doesn't send email.
 
 ## Roles
 

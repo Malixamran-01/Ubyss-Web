@@ -70,6 +70,7 @@ The computer must be on with the bridge running while a task uses it. The [deskt
 | `ubyss-bridge pair <server>` | Links this computer to a Ubyss |
 | `ubyss-bridge plan add <tool>` | Adds Claude Code, Codex or Copilot |
 | `ubyss-bridge plan check` | Checks that the tools are installed and signed in |
+| `ubyss-bridge model add` | Lets Ubyss use [models on this computer](/docs/local-models#from-ubyss-cloud) |
 | `ubyss-bridge target add <name>` | Adds another program or local address |
 | `ubyss-bridge target list` | Shows what is offered |
 | `ubyss-bridge target remove <name>` | Removes one |

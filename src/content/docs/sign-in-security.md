@@ -25,7 +25,7 @@ A token lets a script or an agent act as you. Make one in **Settings**, **Access
 3. Choose when it ends. The form suggests 90 days
 4. Copy it. It's shown once
 
-A token can never do more than you can. **Approve tasks and answer their questions** is off unless you tick it, so an agent can't approve its own work by accident.
+A token can never do more than you can. **Approve tasks and answer their questions** is off unless you tick it, so an agent can't approve its own work by accident. **Manage the organisation** is for owners, and only [the command line's](/docs/command-line) security check and Git need it.
 
 ## The security check
 

@@ -50,6 +50,8 @@ Repeat `--brief` for each field, or put them all in a JSON file with `--brief-fi
 | `ubyss git push -m "message"` | Sends your changes to Git |
 | `ubyss git pull` | Brings changes in from Git |
 
+`check` and `git` need a token that may **Manage the organisation**. Only owners can make one. Give it an end date and keep it for these jobs, because it can also change the organisation's settings.
+
 Add `--json` to any command to get the answer as JSON. A workspace can be its name or its ID.
 
 ## In a build

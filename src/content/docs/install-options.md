@@ -55,7 +55,7 @@ With Docker, put settings in a file named `.env` beside `compose.yaml`, then rec
 docker compose up -d
 ```
 
-The Compose file passes on the common settings only. For any other, such as single sign-on or command-line agents, add it in a `compose.override.yaml`:
+The Compose file passes on the common settings only. For any other, such as command-line agents, add it in a `compose.override.yaml`:
 
 ```yaml
 services:

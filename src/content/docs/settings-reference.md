@@ -63,6 +63,7 @@ Set these on the server and restart it. [How to change a setting](/docs/install-
 | `UBYSS_SAML_NAME` | `single sign-on` | The words on the button |
 | `UBYSS_SAML_SSO_URL`, `UBYSS_SAML_IDP_CERT`, `UBYSS_SAML_IDP_ENTITY_ID` | From the metadata | Set these when you have no metadata |
 | `UBYSS_SAML_SP_KEY`, `UBYSS_SAML_SP_CERT` | None | Sign requests and accept encrypted replies |
+| `UBYSS_SAML_ENTITY_ID` | The metadata address | The name your provider knows this server by |
 | `UBYSS_SAML_IDP_INITIATED` | `false` | Accept sign-ins started at the provider |
 | `UBYSS_SAML_TRUST_EMAIL` | `true` | Link to an existing account by email |
 | `UBYSS_SAML_EMAIL_ATTRIBUTE` | Common names | The attribute that holds the email |

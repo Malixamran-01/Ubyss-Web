@@ -6,7 +6,7 @@ import { MascotDisc, type MascotHandle } from "../mascot/Mascot";
 
 const QUESTIONS = [
   ["Who pays for the AI models?", "You do, straight to the provider, with your own key. Ubyss shows what each step cost. Cloud may also include a small starter allowance, so you can try it before adding a key"],
-  ["What counts as a task?", "One start counts once. Retries, approvals, loops and sub-tasks inside it do not count, and neither do test runs in the editor"],
+  ["What counts as a workflow run?", "Starting a workflow counts once. Retries, approvals, loops and sub-tasks inside it do not count, and neither do test runs in the editor"],
   ["What if we run out of room?", "New files go to a drive you connected. Without one, that step stops and says storage is full. Nothing is deleted"],
   ["Do connected drives count?", "No. They are free on every plan and sit outside your storage"],
   ["What if a payment fails?", "You have seven days to fix it. After that the Free limits apply, and your files stay readable"],

@@ -4,7 +4,8 @@
 .tier { display: flex; flex-direction: column; min-height: var(--h); padding: 28px 24px 32px; border-radius: 16px 16px 0 0; background: var(--ink); color: var(--cream); --focus: #fff; }
 .tier.main { background: var(--navy); }
 .tier h2 { font: 500 32px/1.2 var(--display); letter-spacing: -0.02em; }
-.tier-price { margin-top: 8px; font-size: 18px; font-weight: 500; }
+.tier-price { margin-top: 8px; font-size: 16px; }
+.tier-price b { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .tier-for { margin-top: 6px; font-size: 15px; opacity: 0.8; }
 .tier ul { margin: 24px 0 28px; line-height: 1.4; }
 .tier li { padding: 9px 0; border-top: 1px solid rgba(255, 244, 222, 0.18); }

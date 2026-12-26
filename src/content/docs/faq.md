@@ -11,7 +11,7 @@ words: "faq question open source price privacy data telemetry compare"
 
 ### Is it free?
 
-Running your own Ubyss needs permission for now, and prices for the hosted plans aren't set. You always pay your model providers directly. See [Pricing](/pricing).
+Yes, when you run it yourself, though that needs our permission for now. Ubyss Cloud has a free plan, Plus at $10 a month and Team at $30 a month for three people. You always pay your model providers directly. See [plans and limits](/docs/cloud-plans).
 
 ### Do I need to write code?
 
@@ -25,7 +25,7 @@ Automation tools move data between apps. Ubyss is made for work that models and 
 
 ### Where is my data?
 
-In your own database, on the machine where you run Ubyss. What you put in a prompt goes to the model provider you chose for that step. With [local models](/docs/local-models), it doesn't leave your machine.
+In your own database, on the machine where you run Ubyss. What you put in a prompt goes to the model provider you chose for that step. With [local models](/docs/local-models) on that machine, it doesn't leave it.
 
 ### Can other people in my organisation see my tasks?
 
@@ -40,6 +40,14 @@ Yes. Export a workspace or one workflow as a file, or [keep them in Git](/docs/g
 ### Which models can I use?
 
 OpenAI, Claude, Gemini and many others by API key, anything with an OpenAI-style API, and models on your own computer.
+
+### Can I use my own computer's models from Ubyss Cloud?
+
+Yes, on every plan. Your computer connects to Cloud and runs them there. [Here's how](/docs/local-models#from-ubyss-cloud).
+
+### Do I need Ollama?
+
+No. Ubyss has its own engine. Use Ollama or LM Studio only if you already do.
 
 ### Can I use my ChatGPT or Claude subscription?
 

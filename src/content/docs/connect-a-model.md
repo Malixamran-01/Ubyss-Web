@@ -26,7 +26,7 @@ The test after saving tells you whether the key works. A key can be right and st
 | One key for many models | OpenRouter |
 | Any other server with an OpenAI-style API | OpenAI-compatible, with its base URL |
 | No key and no budget | One of the free options below |
-| Your own computer's graphics card | [Local models](/docs/local-models) |
+| Your own computer's graphics card | [Local models](/docs/local-models), also from Ubyss Cloud |
 | A Claude, ChatGPT or Copilot subscription | [Your own plan](/docs/your-own-plan) |
 
 ## Start for free

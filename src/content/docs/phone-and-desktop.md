@@ -23,6 +23,7 @@ npm run desktop
 - **Choose a server** points it at your team's Ubyss instead
 - It starts when you sign in to your computer. Untick **Start Ubyss when I sign in** to stop that
 - It runs the [Local Bridge](/docs/your-own-plan), so your own Claude Code or Codex can work without a terminal open
+- **Local models…** in the tray menu lets Ubyss Cloud, or any server you paired with, [use models on this computer](/docs/local-models#from-ubyss-cloud)
 
 ## Pair a phone
 

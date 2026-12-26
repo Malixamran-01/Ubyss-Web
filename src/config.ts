@@ -5,8 +5,8 @@ export const SITE = {
   description: "Build AI workflows from the models, apps and agents you already use. See what every step costs, and approve what matters.",
 };
 
-/** Set a price, such as "$12 a month", when it is decided. While it is null the site says it is not set yet. */
-export const PRICES: { plus: string | null; teamSeat: number | null } = { plus: null, teamSeat: null };
+/** Prices a month in dollars. Team covers three people; `extraSeat` is each one more. */
+export const PRICES = { plus: 10, team: 30, extraSeat: 10 };
 
 export const NAV = [
   { name: "Product", href: "/product" },

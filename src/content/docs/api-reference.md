@@ -7,7 +7,7 @@ look: computer
 words: "api routes endpoints rest reference http"
 ---
 
-These are the 239 routes a script or another system may need. The ones the app alone uses, such as its sign-in page, are left out. Read [Use the API](/docs/api-overview) first for signing in, errors and a full example.
+These are the 248 routes a script or another system may need. The ones the app alone uses, such as its sign-in page, are left out. Read [Use the API](/docs/api-overview) first for signing in, errors and a full example.
 
 - Send `Authorization: Bearer <token>` with every call that isn't open to anyone
 - **Needs** names the permission a token must have. Workspace routes also check your role in that workspace
@@ -143,7 +143,7 @@ These are the 239 routes a script or another system may need. The ones the app a
 | `POST /v1/tasks/:id/cancel` | Stop a task and everything under it | `task:run` |
 | `POST /v1/tasks/:id/resume` | Resume a failed or cancelled task where it stopped: finished steps keep their results, the rest runs again | `task:run` |
 | `PUT /v1/tasks/:id/steps/:stepId/rating` | Save or replace your quality rating for a completed text step | `task:run` |
-| `GET /v1/tasks/:id/trace` | One trace for the whole tree the task belongs to: sub-tasks and every outside system | `workspace:read` |
+| `GET /v1/tasks/:id/trace` | One trace for the whole tree the task belongs to: sub-tasks and every outside system (MESH-009) | `workspace:read` |
 | `POST /v1/tasks/:id/waits/:stepId` | Release a webhook wait once using the task and step attempt IDs | `task:run` |
 
 ## Approvals
@@ -370,7 +370,16 @@ These are the 239 routes a script or another system may need. The ones the app a
 | `PUT /v1/org/policies` | Set a rule for the whole organisation | `org:manage` |
 | `GET /v1/org/run-limit` | The organisation's limit on tasks running at once, with how many run and wait now | Signed in |
 | `PUT /v1/org/run-limit` | Set the organisation's limit on tasks running at once; null removes it. Tasks over it wait in the queue | `org:manage` |
-| `GET /v1/org/sso` | Owners see how single sign-on is set up, to hand the right values to the IdP | `org:manage` |
+| `GET /v1/org/sso` | How single sign-on is set up (owners): of the whole server when you run it yourself, of your organisation on Ubyss Cloud | `org:manage` |
+| `PATCH /v1/org/sso/:kind` | Turn a saved single sign-on setup on or off (browser only) | `org:manage` |
+| `DELETE /v1/org/sso/:kind` | Remove a single sign-on setup (browser only) | `org:manage` |
+| `POST /v1/org/sso/:kind/test` | The provider's address for a test sign-in; the result shows in the settings and nobody is signed in (browser only) | `org:manage` |
+| `POST /v1/org/sso/domains` | Say that an email domain is your organisation's, on Ubyss Cloud; the answer holds the DNS record that proves it (browser only) | `org:manage` |
+| `DELETE /v1/org/sso/domains/:domain` | Remove an email domain, on Ubyss Cloud: people on it can no longer use single sign-on (browser only) | `org:manage` |
+| `POST /v1/org/sso/domains/:domain/verify` | Look for the domain's DNS record now, on Ubyss Cloud (browser only) | `org:manage` |
+| `PUT /v1/org/sso/oidc` | Save the OpenID Connect provider: issuer, client ID and secret. It stays off until turned on (browser only) | `org:manage` |
+| `PUT /v1/org/sso/policy` | Which email domains join without an invite, and who may still use a password (browser only) | `org:manage` |
+| `PUT /v1/org/sso/saml` | Save the SAML identity provider: its metadata address or XML. It stays off until turned on (browser only) | `org:manage` |
 
 ## Paired computers
 
