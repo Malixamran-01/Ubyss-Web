@@ -2,7 +2,7 @@
 
 export const SITE = {
   name: "Ubyss",
-  description: "Build AI workflows from the models, apps and agents you already use. Run them, approve what matters and see what every step costs.",
+  description: "Build AI workflows from the models, apps and agents you already use. See what every step costs, and approve what matters.",
 };
 
 /** Set a price, such as "$12 a month", when it is decided. While it is null the site says it is not set yet. */

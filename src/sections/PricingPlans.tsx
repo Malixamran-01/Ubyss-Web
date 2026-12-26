@@ -17,8 +17,14 @@ const ROWS = [
   ["Files kept", "Your disk", "200 MB", "5 GB", "25 GB + 5 GB a seat"], ["Largest file", "50 MB", "25 MB", "50 MB", "50 MB"], ["Open public links", "You decide", "20", "100", "500"], ["Help", "Docs", "Docs", "Email", "Priority email"],
 ];
 
+function PlanTabs({ plan, onPick }: { plan: number; onPick: (i: number) => void }) {
+  return <div className="phone-only plan-tabs" role="group" aria-label="Plan">{PLANS.map((p, i) => <button key={p.name} type="button" aria-pressed={i === plan} onClick={() => onPick(i)}>{p.name.replace("Cloud ", "")}</button>)}</div>;
+}
+
 export function PricingPlans() {
   const [seats, setSeats] = useState(6);
+  /** The plan a phone shows. Wider screens show all four. */
+  const [plan, setPlan] = useState(0);
   const crowd = useRef<(MascotHandle | null)[]>([]);
   const change = (next: number) => { for (let i = seats; i < next; i++) crowd.current[i]?.hop(); setSeats(next); };
   return (
@@ -27,8 +33,9 @@ export function PricingPlans() {
         <div className="wrap">
           <h1 className="h1" style={{ maxWidth: 900 }}>Pick where Ubyss lives</h1>
           <p className="lead">Run it yourself, or let us host it. You pay AI providers directly with your own keys</p>
+          <PlanTabs plan={plan} onPick={setPlan} />
           <div className="podium">{PLANS.map((p, i) => (
-            <article key={p.name}><Mascot look={p.look} viewBox="-14 -2 140 152" />
+            <article key={p.name} className={i === plan ? "" : "off"}><Mascot look={p.look} viewBox="-14 -2 140 152" />
               <div className={`tier ${i === 3 ? "main" : ""}`} style={{ "--h": `${p.height}px` } as React.CSSProperties}><h2>{p.name}</h2><div className="tier-price">{p.price}</div><div className="tier-for">{p.who}</div><ul>{p.gives.map((g) => <li key={g}>{g}</li>)}</ul><a href={p.href} className="btn cream">{p.button}</a></div>
             </article>
           ))}</div>
@@ -44,7 +51,8 @@ export function PricingPlans() {
       <section className="band">
         <div className="wrap">
           <h2 className="h2">Side by side</h2>
-          <div className="compare" tabIndex={0} role="region" aria-label="Plans side by side"><table><thead><tr><th scope="col">What you get</th>{PLANS.map((p) => <th key={p.name} scope="col">{p.name}</th>)}</tr></thead><tbody>{ROWS.map(([h, ...cells]) => <tr key={h}><th scope="row">{h}</th>{cells.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
+          <PlanTabs plan={plan} onPick={setPlan} />
+          <div className="compare" tabIndex={0} role="region" aria-label="Plans side by side"><table><thead><tr><th scope="col">What you get</th>{PLANS.map((p, i) => <th key={p.name} scope="col" className={i === plan ? "" : "off"}>{p.name}</th>)}</tr></thead><tbody>{ROWS.map(([h, ...cells]) => <tr key={h}><th scope="row">{h}</th>{cells.map((c, i) => <td key={i} className={i === plan ? "" : "off"}>{c}</td>)}</tr>)}</tbody></table></div>
         </div>
       </section>
     </>

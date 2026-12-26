@@ -37,7 +37,7 @@ export function HomeRules() {
         <div>
           <h2 className="h2">You decide what it may touch</h2>
           <p className="lead">App actions that change something wait for a person until you allow them. Set a rule for any connection or tool, like this email</p>
-          <div className="picker-list" role="group" aria-label="Send email with Gmail">
+          <div className="picker-list three-up" role="group" aria-label="Send email with Gmail">
             {RULES.map((x, i) => (
               <button key={x.name} type="button" className="pick" aria-pressed={i === rule} onClick={() => { setRule(i); setAnswer(null); guard.current?.hop(); }}><b>{x.name}</b><span>{x.hint}</span></button>
             ))}

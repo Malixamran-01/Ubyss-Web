@@ -13,3 +13,17 @@
 .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin-top: 20px; }
 .ways li { display: flex; align-items: center; min-height: 60px; border-top: 1px solid rgba(255, 244, 222, 0.2); font-size: 18px; }
 @media (max-width: 900px) { .sec-hero .split { grid-template-columns: minmax(0, 1fr); } .sec-hero .poke { max-width: 240px; } .ways { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .sec-hero.sec-hero { padding-bottom: 0; }
+  .sec-hero .split { gap: 0; }
+  .sec-hero .row { margin-top: 20px !important; }
+  .sec-hero .poke { width: 172px; margin: -28px 0 -28px auto; }
+  .rule-groups { gap: 14px; margin-top: 20px; }
+  .three { gap: 6px; } .three button { min-height: 48px; font-size: 16px; }
+  .judge { flex-direction: row; gap: 16px; }
+  .judge .disc { width: 124px; }
+  .verdict { font-size: 26px; text-align: left; }
+  .trail li { grid-template-columns: 48px minmax(0, 1fr); min-height: 54px; font-size: 16px; line-height: 1.35; }
+  .ways-title { margin-top: 36px; }
+  .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; margin-top: 10px; } .ways li { min-height: 52px; font-size: 15px; line-height: 1.3; }
+}

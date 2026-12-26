@@ -16,7 +16,6 @@ const KINDS = [
 ];
 const APPROVAL = 9;
 const MOST = 8;
-const BLOCK = 53;
 
 export function WorkflowStack() {
   const [stack, setStack] = useState([1, 0, APPROVAL]);
@@ -37,8 +36,8 @@ export function WorkflowStack() {
             <span aria-live="polite">{full ? "8 steps, the most this demo holds" : `${stack.length} ${stack.length === 1 ? "step" : "steps"}${stack.includes(APPROVAL) ? "" : ", no approval yet"}`}</span>
           </div>
         </div>
-        <div className="tower">
-          <div className="tower-top" style={{ transform: `translateY(${-(stack.length * BLOCK + 1)}px)` }}><Mascot ref={mason} look="hardhat" viewBox="-14 -2 140 152" /></div>
+        <div className="tower" style={{ "--n": stack.length } as React.CSSProperties}>
+          <div className="tower-top"><Mascot ref={mason} look="hardhat" viewBox="-14 -2 140 152" /></div>
           <ol aria-label="Your workflow">{stack.map((k, i) => <li key={i} style={{ background: KINDS[k]!.color, color: KINDS[k]!.text }}>{KINDS[k]!.name}<span className="mono">{i + 1}</span></li>)}</ol>
         </div>
       </div>

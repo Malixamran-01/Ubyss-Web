@@ -8,7 +8,7 @@
 .giant-wipe { position: absolute; inset: 0; clip-path: circle(0% at 45% 62%); }
 .giant button { position: relative; display: block; width: 100%; }
 .giant svg { width: 100%; }
-.jobs { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: end; max-width: 600px; margin-top: 44px; }
+.jobs { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; max-width: 600px; margin-top: 44px; }
 .job { width: 100%; min-height: 44px; margin-top: 4px; padding: 0 14px; border-radius: 8px; font-size: 17px; font-weight: 500; text-align: left; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
 .job:hover { background: rgba(255, 244, 222, 0.12); }
 .job[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
@@ -66,7 +66,7 @@
 .limit { justify-self: end; width: 100%; max-width: 440px; }
 .limit label { display: flex; align-items: baseline; justify-content: space-between; font-size: 17px; font-weight: 500; }
 .limit .mono { font-size: 22px; }
-.chart { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 2vw, 28px); height: 560px; margin-top: 40px; }
+.chart { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 2vw, 28px); --dollar: 15.5px; height: 560px; margin-top: 40px; }
 .limit-line { position: absolute; left: 0; right: 0; bottom: 0; border-top: 3px dashed var(--ink); transition: transform 300ms var(--ease); }
 .bar { position: relative; }
 .bar-move { position: absolute; left: 0; right: 0; top: 100%; transition: transform 300ms var(--ease); }
@@ -83,7 +83,7 @@
 .tile:focus-visible { outline-offset: -5px; }
 .tile svg { width: 100%; height: 100%; transition: transform 180ms var(--ease); }
 .tile:hover svg { transform: scale(1.08); }
-@media (max-width: 900px) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .rules-art > svg { display: block; max-width: 400px; margin: 0 auto; } }
 
 .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .half { display: flex; flex-direction: column; align-items: flex-start; min-height: 560px; padding: 96px clamp(24px, 5vw, 80px) 0; overflow: hidden; }
@@ -92,3 +92,65 @@
 .half .lead { margin-bottom: 28px; }
 .half > svg { width: 260px; margin: auto auto -56px; padding-top: 32px; }
 @media (max-width: 760px) { .halves { grid-template-columns: minmax(0, 1fr); } .half, .half:first-child { padding-left: 24px; } }
+
+/* The hero's sample workflow: each step shows who does it, joined by a line. */
+.job-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-weight: 500; }
+.job-top .mono { font-size: 15px; font-weight: 400; }
+.flow { margin-top: 14px; }
+.flow li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 50px; color: #8f8f95; transition: color 180ms var(--ease); }
+.flow li.on { color: var(--text); }
+.flow li + li::before { content: ""; position: absolute; left: 15px; top: -9px; width: 2px; height: 18px; background: #35353b; }
+.flow-name { flex: 1; min-width: 0; line-height: 1.25; }
+.flow small { display: block; font-size: 13px; color: var(--text-2); }
+.flow .mono { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.mark { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #26262b; color: var(--text); }
+.mark.logo { background: #fff; color: var(--ink); }
+.mark svg { width: 18px; height: 18px; }
+
+@media (max-width: 640px) {
+  /* The mascot sits on top of the workflow card. */
+  .home-hero.home-hero { display: flex; flex-direction: column; padding: 88px 20px 40px; }
+  .home-hero .wrap { display: contents; }
+  .home-hero .h1 { font-size: clamp(34px, 10.4vw, 46px); line-height: 0.96; }
+  .home-hero .lead { font-size: 17px; }
+  .home-hero .row { margin-top: 18px; }
+  .giant { position: relative; order: 1; right: auto; bottom: auto; width: 168px; height: 146px; margin: 42px auto 0; }
+  .jobs { position: relative; z-index: 2; order: 2; gap: 10px; max-width: none; margin: 0; }
+  .job-card { order: -1; padding: 16px; }
+  .job-card .btn { margin-top: 10px; }
+  .flow { margin-top: 10px; } .flow li { min-height: 44px; }
+  .job-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .job { flex: 1 0 auto; width: auto; margin: 0; padding: 0 4px; font-size: 14px; text-align: center; }
+
+  .board { margin-top: 24px; }
+  .sockets { gap: 2px; padding: 8px 8px 24px; }
+  .sock { gap: 6px; height: 80px; font-size: 13px; }
+  .hole { width: 42px; height: 42px; border-width: 5px; }
+  .desk { height: 104px; border-top: 1px solid var(--line); }
+  .desk button { left: 6px; bottom: -34px; width: 122px; }
+  .board-side { margin-top: -104px; padding: 26px 16px 16px; border-top: 0; }
+  .board-name, .board-kind { padding-left: 124px; }
+  .board-name { font-size: 17px; }
+  .board-kind { min-height: 42px; margin-top: 4px; font-size: 14px; line-height: 1.4; }
+  .board-side .rail { margin: 14px 0 4px; }
+  .board-side .line { min-height: 40px; }
+  .board-total { padding-top: 12px; } .board-total .mono { font-size: 20px; }
+
+  .half, .half:first-child { position: relative; min-height: 0; padding: 44px 20px 40px; }
+  .half .h2 { font-size: clamp(29px, 8.2vw, 36px); }
+  .half .lead { margin-bottom: 22px; }
+  .half > svg { position: absolute; right: 8px; bottom: -34px; width: 116px; margin: 0; padding: 0; }
+
+  .rules .split { gap: 20px; }
+  .rules-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+  .rules-art .mail { min-height: 164px; margin: 0; padding: 14px; }
+  .mail .row { flex-direction: column; align-items: stretch; }
+
+  .chart { --dollar: 9.5px; height: 326px; margin-top: 12px; gap: 6px; }
+  .bar-body { padding: 12px 4px; font-size: 12px; text-align: center; }
+  .bar-body .mono { font-size: 13px; }
+
+  .crew.crew { padding-bottom: 0; }
+  .wall { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 28px; }
+  .tile:nth-child(n + 16) { display: none; }
+}

@@ -27,8 +27,8 @@ export function WorkflowMedia() {
             <div className={`frame-text ${caption ? "" : "off"}`}>New this week</div>
           </div>
           <div>
-            <div className="edits" role="group" aria-label="Edit the picture">{edits.map((e) => <button key={e.name} type="button" className="pick" aria-pressed={e.on} onClick={e.set}><b>{e.name}</b><span>{e.hint}</span></button>)}</div>
-            <button type="button" className="btn ink big" style={{ marginTop: 24 }} onClick={() => { setScene((scene + 1) % SCENES.length); actor.current?.hop(); }}>Make another picture</button>
+            <div className="edits three-up" role="group" aria-label="Edit the picture">{edits.map((e) => <button key={e.name} type="button" className="pick" aria-pressed={e.on} onClick={e.set}><b>{e.name}</b><span>{e.hint}</span></button>)}</div>
+            <button type="button" className="btn ink big another" onClick={() => { setScene((scene + 1) % SCENES.length); actor.current?.hop(); }}>Make another picture</button>
           </div>
         </div>
       </div>

@@ -20,3 +20,18 @@
 .signin i.go { justify-content: center; border: 0; background: var(--c); color: #fff; font-weight: 500; transition: background-color 300ms var(--ease); }
 .dev-links { justify-self: end; }
 @media (max-width: 900px) { .dev-links { justify-self: start; } .dev-hero .split, .brand-demo { grid-template-columns: minmax(0, 1fr); } .dev-hero .disc { max-width: 200px; margin: 0; } .term-body p { padding-right: 0; } .term-body .btn { position: static; margin-top: 20px; } }
+@media (max-width: 640px) {
+  .dev-hero .split { gap: 0; }
+  .dev-hero .disc { width: 104px; margin: 8px 16px -24px auto; }
+  .term { position: relative; margin-top: 0; }
+  .term-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .term-tabs button { padding: 0 4px; font-size: 14px; line-height: 1.2; white-space: normal; }
+  .term-body { min-height: 268px; padding: 16px; }
+  .term-body p { margin-bottom: 12px; font-size: 16px; }
+  .term-body pre { font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .term-body .btn { margin-top: 14px; }
+  .brand-demo { gap: 24px; }
+  .signin { padding: 22px 20px; }
+  .signin-logo { width: 48px; height: 48px; margin-bottom: 8px; border-radius: 12px; font-size: 26px; }
+  .signin i { margin-top: 6px; }
+}

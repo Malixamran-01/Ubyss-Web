@@ -1,5 +1,6 @@
 import "./workflows.css";
 import { useEffect, useState } from "react";
+import { Facts } from "../components/Facts";
 import { MascotDisc } from "../mascot/Mascot";
 import { prefersStill } from "../mascot/useFrame";
 
@@ -44,7 +45,7 @@ export function WorkflowDraft() {
             </div>
           </div>
         </div>
-        <div className="facts ruled">{AFTER.map(([t, d]) => <div key={t}><h3 className="h3">{t}</h3><p>{d}</p></div>)}</div>
+        <Facts items={AFTER} />
       </div>
     </section>
   );

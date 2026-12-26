@@ -1,3 +1,4 @@
+import { Facts } from "../components/Facts";
 import "./security.css";
 import { Picker, type PickerItem } from "../components/Picker";
 
@@ -21,7 +22,7 @@ const WAYS = ["Passkey", "Email and password", "Two-factor codes", "Google or Gi
 export function SecurityMore() {
   return (
     <>
-      <section className="band"><div className="wrap"><h2 className="h2" style={{ maxWidth: 860 }}>What it does while you are not looking</h2><div className="facts ruled">{FACTS.map(([t, d]) => <div key={t}><h3 className="h3">{t}</h3><p>{d}</p></div>)}</div></div></section>
+      <section className="band"><div className="wrap"><h2 className="h2" style={{ maxWidth: 860 }}>What it does while you are not looking</h2><Facts items={FACTS} /></div></section>
       <section className="band bg-mint"><Picker label="Roles" items={ROLES}><h2 className="h2">Four roles, no mystery</h2></Picker></section>
       <section className="band bg-ink on-dark">
         <div className="wrap">

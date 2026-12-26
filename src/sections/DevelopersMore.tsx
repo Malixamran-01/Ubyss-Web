@@ -1,3 +1,4 @@
+import { Facts } from "../components/Facts";
 import "./developers.css";
 import { useState } from "react";
 
@@ -16,7 +17,7 @@ export function DevelopersMore() {
   const [color, setColor] = useState<string>(COLORS[1][1]);
   return (
     <>
-      <section className="band"><div className="wrap"><h2 className="h2" style={{ maxWidth: 800 }}>Built to fit the way you already ship</h2><div className="facts ruled">{FACTS.map(([t, d]) => <div key={t}><h3 className="h3">{t}</h3><p>{d}</p></div>)}</div></div></section>
+      <section className="band"><div className="wrap"><h2 className="h2" style={{ maxWidth: 800 }}>Built to fit the way you already ship</h2><Facts items={FACTS} /></div></section>
       <section className="band bg-yellow">
         <div className="wrap brand-demo">
           <div>

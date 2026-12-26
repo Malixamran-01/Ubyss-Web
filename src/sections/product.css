@@ -84,3 +84,44 @@
   .ledger .split, .replay .split { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) { .dive-top { height: 1110px; } .bell-lane { top: 580px; } }
+@media (max-width: 640px) {
+  .dive-copy { gap: 14px; }
+  .dive-top.dive-top { height: 610px; }
+  .dive-top .dive-copy { padding-top: 88px; gap: 16px; }
+  .dive-top .h1 { font-size: clamp(36px, 10.6vw, 46px); }
+  .dive-top .lead { font-size: 17px; }
+  .bell-lane { top: 370px; height: 240px; }
+  .bell-col > div { width: 190px; padding-top: 24px; }
+  .bell { width: 190px; }
+  .bell-card { display: none; }
+  .station .dive-copy { padding: 44px 0 64px; }
+  .station .h2 { font-size: clamp(31px, 8.8vw, 38px); }
+  .station .panel { width: 100%; margin-top: 8px; }
+  .wave { height: 24px; }
+  .pad { gap: 12px; padding: 16px; }
+  .step-line { min-height: 48px; padding: 0 16px; }
+
+  .ledger.ledger { padding-top: 60px; }
+  .ledger .split, .replay .split { gap: 28px; }
+  .book { margin-top: 24px; }
+  /* Each call becomes two lines: who and how much, then what it did. */
+  .sheet table { display: block; min-width: 0; }
+  .sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sheet tbody { display: block; }
+  .sheet tr { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 8px; padding: 10px 16px; line-height: 1.35; }
+  .sheet tbody tr + tr { border-top: 1px solid rgba(16, 16, 20, 0.1); }
+  .sheet tr > td.mono { padding: 0; font-size: 13px; line-height: 22px; }
+  .sheet tr > td { height: auto; padding: 0; border: 0; font-size: 15px; }
+  .sheet tr > :nth-child(2) { grid-column: 2; grid-row: 1; }
+  .sheet tr > :nth-child(3) { grid-column: 3; grid-row: 2; font-size: 14px; color: #55555c; text-align: right; }
+  .sheet tr > :nth-child(4) { grid-column: 2; grid-row: 2; font-size: 14px; color: #55555c; }
+  .sheet tr > :nth-child(5) { grid-column: 3; grid-row: 1; }
+
+  .track-wrap { margin-top: 124px; }
+  .rider { width: 100px; margin-left: -47px; }
+  .track { height: 56px; }
+  .track-wrap .split { gap: 12px; margin-top: 24px; }
+  .track-note { min-height: 58px; font-size: 22px; }
+  .so-far .mono { font-size: 24px; }
+}
+@media (max-width: 359px) { .dive-top.dive-top { height: 670px; } .bell-lane { top: 430px; } }

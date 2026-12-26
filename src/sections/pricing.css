@@ -33,3 +33,27 @@
 @media (max-width: 1000px) { .podium { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; padding-bottom: 56px; } .tier { min-height: 480px; border-radius: 16px; } }
 @media (max-width: 900px) { .questions { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 @media (max-width: 620px) { .podium, .sums { grid-template-columns: minmax(0, 1fr); } .tier { min-height: 0; } .crowd { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .price-hero.price-hero { padding-bottom: 0; }
+  .plan-tabs.phone-only { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 20px; }
+  .plan-tabs button { min-height: 44px; border-radius: 8px; background: rgba(16, 16, 20, 0.08); font-weight: 500; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+  .plan-tabs [aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+  .podium { gap: 0; margin-top: 12px; padding-bottom: 0; }
+  .podium .off, .compare .off { display: none; }
+  .podium article > svg { width: 116px; }
+  .tier { min-height: 372px; padding: 20px 20px 24px; border-radius: 16px 16px 0 0; }
+  .tier h2 { font-size: 28px; } .tier-price { margin-top: 2px; } .tier-for { margin-top: 2px; }
+  .tier ul { margin: 14px 0 18px; } .tier li { padding: 8px 0; }
+  .crowd { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px 2px; margin-top: 16px; }
+  .sums { gap: 0; margin-top: 20px; }
+  .sums div { display: flex; align-items: baseline; justify-content: space-between; padding: 10px 0; border-top-width: 2px; }
+  .sums b { margin: 0; font-size: 20px; }
+  .compare { margin-top: 12px; }
+  .compare table { min-width: 0; font-size: 16px; } .compare tr { height: 46px; } .compare thead th:first-child { width: 50%; }
+  .questions { gap: 16px; }
+  .questions > :first-child { display: flex; align-items: center; justify-content: space-between; }
+  .questions .disc { width: 84px; margin: 0; }
+  .question button { min-height: 54px; font-size: 18px; }
+  .question p { padding: 0 24px 16px 0; font-size: 16px; }
+  .invite .btn { flex: 1 1 auto; min-height: 50px; }
+}

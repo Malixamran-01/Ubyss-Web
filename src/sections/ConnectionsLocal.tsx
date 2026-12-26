@@ -22,7 +22,7 @@ export function ConnectionsLocal() {
           <div>
             <h2 className="h2">Run models on your own computer</h2>
             <p className="lead">Ubyss finds the models you already have, suggests ones that fit your machine and downloads them. Nothing leaves the computer, and calls cost nothing</p>
-            <div style={{ width: "min(100%, 240px)", marginTop: 40 }}><MascotDisc look="computer" fill="#fff4de" face={passed ? "happy" : "open"} /></div>
+            <div className="local-art"><MascotDisc look="computer" fill="#fff4de" face={passed ? "happy" : "open"} /></div>
           </div>
           <div className="panel checkup">
             <div className="checkup-top"><span aria-live="polite">{passed ? "Ready to use" : running ? "Checking" : "Check this computer"}</span><button type="button" className="btn navy" disabled={running} onClick={() => setDone(0)}>{passed ? "Run it again" : "Try a sample check"}</button></div>

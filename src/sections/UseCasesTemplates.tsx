@@ -18,7 +18,7 @@ export function UseCasesTemplates() {
   return (
     <>
       <section className="bg-ink">
-        <div className="wrap on-dark" style={{ paddingTop: 112, paddingBottom: 56 }}><h2 className="h2">Four to start from</h2></div>
+        <div className="wrap on-dark temps-top"><h2 className="h2">Four to start from</h2></div>
         <div className="temps">{TEMPLATES.map((t) => (
           <article key={t.name} className="temp" style={{ background: t.color }}><h3>{t.name}</h3><p>{t.text}</p><ol>{t.steps.map((s, i) => <li key={s}><span className="mono">{i + 1}</span>{s}</li>)}</ol><Mascot look={t.look} viewBox="-14 -2 140 154" /></article>
         ))}</div>

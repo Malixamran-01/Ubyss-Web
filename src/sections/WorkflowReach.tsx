@@ -13,7 +13,7 @@ export function WorkflowReach() {
         <div>
           <h2 className="h2">Bring in people who never sign in</h2>
           <p className="lead">Customers and suppliers can start a task or answer a question without an account</p>
-          <div className="picker-list" role="group" aria-label="Ways to reach people">
+          <div className="picker-list three-up" role="group" aria-label="Ways to reach people">
             {WAYS.map((w, i) => <button key={w.name} type="button" className="pick" style={i === at ? { background: "var(--ink)", color: "var(--cream)" } : undefined} aria-pressed={i === at} onClick={() => { setAt(i); setSent(false); setReply(null); }}><b>{w.name}</b><span>{w.hint}</span></button>)}
           </div>
         </div>

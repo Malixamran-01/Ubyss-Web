@@ -7,7 +7,7 @@ export function Footer({ look = "moon" }: { look?: LookName }) {
     <footer className="footer on-dark">
       <div className="wrap">
         <div className="footer-grid">
-          <MascotDisc look={look} />
+          <div className="footer-art"><MascotDisc look={look} /></div>
           {FOOTER.map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h2 className="footer-title">{group.title}</h2>

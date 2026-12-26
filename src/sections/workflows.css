@@ -7,8 +7,8 @@
 .kind:disabled { opacity: 0.55; }
 .kind b { display: block; font-size: 17px; font-weight: 500; }
 .kind span { font-size: 14px; color: #c9c3b6; }
-.tower { position: relative; height: 700px; }
-.tower-top { position: absolute; left: 50%; bottom: 0; width: 210px; margin-left: -96px; transition: transform 300ms var(--ease); }
+.tower { --block: 53px; position: relative; height: 700px; }
+.tower-top { position: absolute; left: 50%; bottom: 0; width: 210px; margin-left: -96px; transform: translateY(calc(var(--n) * var(--block) * -1 - 1px)); transition: transform 300ms var(--ease); }
 .tower ol { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column-reverse; align-items: center; }
 .tower li { display: flex; align-items: center; justify-content: space-between; width: min(100%, 340px); height: 56px; margin-top: -3px; padding: 0 18px; border: 3px solid var(--ink); border-radius: 8px; font-size: 17px; font-weight: 500; }
 .tower .mono { font-size: 14px; font-weight: 400; }
@@ -51,3 +51,37 @@
   .studio, .reach { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .window-body { padding: 24px; }
 }
+@media (max-width: 640px) {
+  .stack-hero.stack-hero { padding-bottom: 0; }
+  .stack-hero .h1 { font-size: clamp(36px, 10.6vw, 46px); }
+  .stack-hero .split { gap: 16px; }
+  .kinds { gap: 6px; margin-top: 20px; }
+  .kind { min-height: 44px; padding: 0 14px; border-radius: 8px; }
+  .kind b { font-size: 15px; } .kind span { display: none; }
+  /* The tower is only as tall as its steps, so nothing above it moves when one is added. */
+  .tower { --block: 37px; height: calc(var(--n) * var(--block) + 132px); }
+  .tower li { height: 40px; font-size: 15px; }
+  .tower-top { width: 118px; margin-left: -54px; }
+
+  .asks { gap: 6px; margin-top: 20px; }
+  .ask-line { min-height: 56px; padding: 10px 14px; font-size: 16px; }
+  .draft { padding-top: 84px; }
+  .draft > .disc { right: 16px; width: 104px; }
+  .draft .panel { padding: 16px; }
+  .draft-title { margin-bottom: 10px; font-size: 17px; }
+  .draft li { min-height: 46px; font-size: 15px; }
+  .on-dark .facts { margin-top: 36px; }
+
+  .studio { gap: 12px; margin-top: 24px; }
+  .edits { margin: 0; }
+  .frame-art svg { width: 44%; bottom: 14%; }
+  .frame-text { bottom: 8px; padding: 4px 12px; }
+  .another.another { width: 100%; margin-top: 8px; }
+
+  .reach { gap: 20px; }
+  .window-bar { height: 42px; padding: 0 16px; }
+  .window-body { min-height: 296px; padding: 16px; }
+  .window-body .field { height: 48px; margin-bottom: 14px; }
+  .window-body textarea.field { height: 72px; padding: 10px 16px; }
+}
+.another { margin-top: 24px; }

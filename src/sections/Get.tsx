@@ -9,5 +9,5 @@ const WAYS: PickerItem[] = [
 ];
 
 export function Get() {
-  return <section className="hero bg-orange" style={{ minHeight: 820 }}><Picker label="Ways to get Ubyss" items={WAYS}><h1 className="h1">Pick a place to start</h1></Picker></section>;
+  return <section className="hero get-hero bg-orange"><Picker label="Ways to get Ubyss" items={WAYS}><h1 className="h1">Pick a place to start</h1></Picker></section>;
 }

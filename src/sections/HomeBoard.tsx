@@ -28,7 +28,7 @@ export function HomeBoard() {
   const board = useRef<HTMLDivElement>(null);
   const holes = useRef<(HTMLSpanElement | null)[]>([]);
   const wires = useRef<SVGSVGElement>(null);
-  const cord = useRef({ x: 0, y: 0, placed: false, spark: -9 }).current;
+  const cord = useRef({ x: 0, y: 0, lane: 0, placed: false, spark: -9 }).current;
   const kit = KIT[sock]!;
   const working = ran >= 0 && ran < DONE;
 
@@ -56,7 +56,11 @@ export function HomeBoard() {
     const fromX = m.left - frame.left + 109 * k, fromY = m.top - frame.top + 106 * k, dx = x - fromX, dy = y - fromY;
     const sag = 40 + Math.hypot(dx, dy) * 0.16 + (still ? 0 : 5 * Math.sin(t * 1.7));
     const angle = Math.atan2(fromY + dy * 0.7 + sag - y, fromX + dx * 0.72 - x);
-    const path = `M${fromX} ${fromY}C${fromX + 24 + dx * 0.2} ${fromY + sag * 0.6} ${fromX + dx * 0.72} ${fromY + dy * 0.7 + sag} ${x + 16 * Math.cos(angle)} ${y + 16 * Math.sin(angle)}`;
+    // On a phone the cord runs up the gap between two columns, so it never covers a socket's name.
+    const narrow = frame.width < 500, sockets = holes.current[0]!.closest(".sockets")!.getBoundingClientRect();
+    const gap = sockets.left - frame.left + 8 + ((sockets.width - 16) / 3) * (sock % 3 === 2 ? 2 : 1), low = sockets.bottom - frame.top - 10;
+    cord.lane = cord.lane && !still ? cord.lane + (gap - cord.lane) * 0.16 : gap;
+    const path = narrow ? `M${fromX} ${fromY}C${fromX} ${low + 10} ${fromX} ${low} ${(fromX + cord.lane) / 2} ${low}S${cord.lane} ${low} ${cord.lane} ${low - 20}L${cord.lane} ${Math.min(y + 22, low - 20)}Q${cord.lane} ${y} ${x + (cord.lane > x ? 16 : -16)} ${y}` : `M${fromX} ${fromY}C${fromX + 24 + dx * 0.2} ${fromY + sag * 0.6} ${fromX + dx * 0.72} ${fromY + dy * 0.7 + sag} ${x + 16 * Math.cos(angle)} ${y + 16 * Math.sin(angle)}`;
     const part = <T extends SVGElement>(name: string) => wires.current!.querySelectorAll<T>(`[data-w="${name}"]`);
     part<SVGPathElement>("cord").forEach((p) => p.setAttribute("d", path));
     part("ring").forEach((c) => { c.setAttribute("cx", `${x}`); c.setAttribute("cy", `${y}`); });

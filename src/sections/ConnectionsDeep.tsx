@@ -28,6 +28,7 @@ export function ConnectionsDeep() {
       <div className="wrap">
         <h1 className="h1" style={{ maxWidth: 1000 }}>What you connect lives down here</h1>
         <p className="lead">Shine a light on one</p>
+        <p className="phone-only deep-now" aria-live="polite">{DEEP[lit]!.name} {DEEP[lit]!.does}</p>
         <div className="deeps">
           {DEEP.map((d, i) => (
             <button key={d.name} type="button" className={`deep ${i === lit ? "lit" : ""}`} style={{ "--x": `${d.x}%`, "--y": `${d.y}px` } as React.CSSProperties} aria-pressed={i === lit} onClick={() => { light(i); if (i === lit) cast.current[i]?.cheer(); }} onMouseEnter={() => light(i)} onFocus={() => light(i)}>

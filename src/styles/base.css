@@ -112,3 +112,27 @@ main { display: block; overflow-x: clip; }
 
 /* The header floats over the first section, so that section leaves room for it. */
 .hero { position: relative; overflow: hidden; padding: 120px 0 112px; }
+
+/* Phones: each section aims to fit about one screen, so lists tighten, mascots shrink and facts fold. */
+.phone-only { display: none !important; }
+.fact-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; font-size: 18px; text-align: left; }
+.fact-toggle svg { flex: none; transition: transform 180ms var(--ease); }
+.fact-toggle[aria-expanded="true"] svg { transform: rotate(45deg); }
+@media (max-width: 640px) {
+  .phone-only { display: revert !important; }
+  .fact-toggle.phone-only { display: flex !important; }
+  .wide-only { display: none; }
+  .wrap { padding: 0 20px; }
+  .band { padding: 60px 0; }
+  .h1 { font-size: clamp(36px, 10.6vw, 46px); line-height: 0.98; }
+  .h2 { font-size: clamp(31px, 8.8vw, 38px); }
+  .lead { font-size: 17px; line-height: 1.5; }
+  .h2 + .lead, .h1 + .lead { margin-top: 14px; }
+  .split { gap: 28px; }
+  .split > .h2 + .lead { margin-top: -14px; }
+  .facts { margin-top: 24px; }
+  .facts > * { padding: 0; }
+  .facts > :last-child { border-bottom: 2px solid currentColor; }
+  .facts p { display: none; margin: 0; padding: 0 32px 18px 0; font-size: 16px; }
+  .facts p.open { display: block; }
+}

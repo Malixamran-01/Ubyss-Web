@@ -47,3 +47,46 @@
 .command { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .command code { max-width: 100%; padding: 16px; overflow-x: auto; border-radius: 12px; background: var(--ink); color: #fff; font-family: var(--mono); font-size: clamp(12.5px, 3.4vw, 16px); white-space: nowrap; }
 .command .btn { min-width: 104px; min-height: 56px; }
+
+.server .h2 { margin-bottom: 36px; }
+.server-guide { margin-top: 20px; }
+.server-art { justify-self: end; width: min(100%, 260px); }
+@media (max-width: 640px) {
+  .hero { padding: 88px 0 56px; }
+  .hero .btn.text { padding: 0 4px; }
+  .header-row { height: 72px; }
+  .menu { top: 68px; }
+  .menu a { min-height: 44px; }
+
+  .footer { padding: 44px 0 28px; }
+  .footer-art { display: none; }
+  .footer-grid { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; }
+  .footer-title { font-size: 14px; }
+  .footer li a { font-size: 16px; }
+  .footer-end { margin-top: 24px; font-size: 13px; }
+
+  .server { padding-bottom: 0; overflow: hidden; }
+  .server .split { gap: 0; }
+  .server .h2 { margin-bottom: 24px; }
+  .server-guide a { display: inline-flex; align-items: center; min-height: 44px; }
+  .server-guide { margin-top: 8px; }
+  .server-art { width: 132px; margin: -36px 0 -22px; }
+  .command { flex-wrap: nowrap; gap: 8px; }
+  .command code { flex: 1; min-width: 0; padding: 15px 10px; font-size: clamp(10px, 2.85vw, 15px); }
+  .command .btn { min-width: 0; min-height: 50px; padding: 0 14px; }
+
+  /* The choices become a grid of short buttons, with the mascot beside the answer. */
+  .picker-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 22px; }
+  .pick { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; min-height: 60px; padding: 8px 14px; font-size: 16px; line-height: 1.25; }
+  .pick span { font-size: 13px; line-height: 1.3; text-align: left; }
+  .picker-stage { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .picker-card { min-height: 148px; padding: 14px 16px; }
+  .picker-card strong { display: block; font-size: 17px; line-height: 1.3; }
+  .picker-card p { font-size: 15px; line-height: 1.4; }
+  .picker-card .row { gap: 0 8px; }
+  .picker-card .btn { margin-top: 12px !important; padding: 0 14px; font-size: 15px; }
+  .three-up.three-up { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .three-up .pick { align-items: center; min-height: 52px; padding: 6px; font-size: 15px; text-align: center; }
+  .three-up .pick span { display: none; }
+}
+@media (min-width: 641px) { .get-hero { min-height: 820px; } }

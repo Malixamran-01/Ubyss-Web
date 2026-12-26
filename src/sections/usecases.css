@@ -45,3 +45,31 @@
   .temp > svg { width: 190px; }
   .changes > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
+.temps-top { padding-top: 112px; padding-bottom: 56px; }
+@media (max-width: 640px) {
+  .teams-hero.teams-hero { padding-bottom: 128px; }
+  .teams { gap: 6px; margin-top: 20px; }
+  .teams button { min-height: 44px; padding: 0 14px; font-size: 16px; }
+  .day { gap: 16px; margin-top: 20px; }
+  .day h2 { font-size: 15px; } .day p { margin-top: 4px; font-size: 17px; }
+  .day > :first-child p { min-height: 48px; }
+  .day-card { padding: 18px; } .day-card p { min-height: 72px; } .day-card .rail { margin-top: 12px; }
+  .team-giant { width: 180px; bottom: -62px; }
+
+  .sort { gap: 14px; margin-top: 24px; }
+  .sort-list { gap: 6px; }
+  .letter { min-height: 48px; padding: 8px 16px; font-size: 16px; }
+  .sort .disc { max-width: 120px; }
+  .tray { min-height: 62px; gap: 12px; } .tray > svg { width: 70px; height: 62px; }
+  .tray b { font-size: 16px; line-height: 1.3; } .tray span { font-size: 14px; }
+
+  .temps-top.temps-top { padding-top: 56px; padding-bottom: 24px; }
+  .temp { min-height: 0; padding: 26px 20px 24px; }
+  .temp h3 { font-size: 27px; }
+  .temp p { margin-top: 8px; font-size: 16px; }
+  .temp ol { flex-flow: row wrap; gap: 2px 14px; max-width: calc(100% - 112px); padding-top: 14px; font-size: 15px; }
+  .temp li { gap: 6px; } .temp .mono { font-size: 13px; line-height: 23px; }
+  .temp > svg { right: 4px; bottom: -30px; width: 112px; }
+  .changes { margin-top: 24px; }
+  .changes > div { gap: 4px; padding: 14px 0; font-size: 16px; }
+}
