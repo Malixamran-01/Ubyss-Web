@@ -20,6 +20,7 @@ Set `SITE_URL` to the real address when you build for the public (see `.env.exam
 | Change | File |
 | --- | --- |
 | Prices, menus, "coming soon" messages | `src/config.ts` |
+| Exchange rates for "Show prices in" | `src/data/rates.json`. Every `npm run build` refreshes it from the European Central Bank; `npm run rates` does only that. Checkout still charges US dollars |
 | A guide in Docs | a Markdown file in `src/content/docs`. `group` and `order` place it, and the search reads its text by itself |
 | The sections of Docs | `src/lib/groups.ts` |
 | A page | `src/pages`, made of the parts in `src/sections` |
@@ -37,7 +38,6 @@ There is no server behind this site. These show a friendly message in place of a
 - **Ask for an invite** (Pricing): the email is checked, but never sent or saved. Connect it in `requestInvite` in `src/lib/api.ts`; the form already handles success, failure and "not ready".
 - **Ask for access**, **desktop app** and **phone app** (Get Ubyss): replace each `SoonButton` in `src/sections/Get.tsx` with a link when it is ready.
 - **Privacy** and **Terms** say they are being written. Publish both before the invite form collects anything.
-- **Prices** for Plus and Team are `null` in `src/config.ts`, and the site says "Price not set yet".
 
 ## Logos
 

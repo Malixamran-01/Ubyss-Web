@@ -55,6 +55,8 @@ Open **Settings**, **Plan and usage**. Each limit shows how much is used and how
 2. Choose **Plus** or **Team**, and the number of seats
 3. Check the price and taxes on the payment page, then pay
 
+Prices and charges are in US dollars. The pricing page can show about what that is in your currency.
+
 Payments go through Paddle. If a payment fails you have seven days to fix it. After that the Free limits apply, and your files stay readable.
 
 When you cancel, you keep the plan until the end of the period you paid for, then move to Free.

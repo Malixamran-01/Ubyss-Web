@@ -10,7 +10,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "node scripts/rates.mjs && astro check && astro build",
+    "rates": "node scripts/rates.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

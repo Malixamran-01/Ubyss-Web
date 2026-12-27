@@ -4,7 +4,7 @@ summary: "Limits, prices and planning"
 group: "Costs and team"
 order: 601
 look: sunrise
-words: "budget cost limit money price spend planner estimate unpriced"
+words: "currency exchange rate rupee euro yen pound dollar budget cost limit money price spend planner estimate unpriced"
 ---
 
 Each workspace has two limits: the most one task may spend, and the most the workspace may spend in a month. Set them on its **Team** tab.
@@ -45,11 +45,21 @@ Some tools and agents don't say what they cost. Ubyss shows **no price** instead
 
 ## Local models and plans
 
-Models on your own machine and calls on [your own plan](/docs/your-own-plan) count as $0. A plan still has its own usage limits.
+Models on your own machine and calls on [your own plan](/docs/your-own-plan) count as free. A plan still has its own usage limits.
 
 ## Limit one connection
 
 A connection can have its own **Monthly limit**, which counts every workspace together.
+
+## Your currency
+
+Costs show in US dollars until you choose another currency in **Settings**, **Currency**.
+
+- An owner sets the organisation's default. Anyone can pick a different one for themselves
+- Each month uses one exchange rate, the last one the European Central Bank published before the month began. So last month's figures never change
+- For a currency the bank doesn't list, or a server with no internet, an owner enters the rate
+- A budget keeps the amount you typed. Ubyss works out its limit in US dollars again when the rate changes
+- The API and exports stay in US dollars
 
 ## Plan a budget (beta)
 

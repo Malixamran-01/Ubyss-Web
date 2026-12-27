@@ -7,15 +7,32 @@ look: star
 words: "home inbox waiting on you needs you questions problems done results"
 ---
 
-Home answers three questions: what needs you now, what is running now, and what you have spent this month.
+Home answers four questions: what needs you, what is running, what starts next, and what it all costs.
 
 ## Home
 
-- **Needs you now** counts approvals and questions waiting for you
-- **Running now** counts the tasks at work across your workspaces
-- **Spent this month** adds up every workspace you can see, and resets on the 1st
+At the top is a box to start a task. Under the text you pick the workspace and the workflow, and see what the task is likely to cost.
 
-Below those you find the newest items waiting on you, the running tasks with their step rail, and each workspace with its spend against its limit.
+### Your desk
+
+The desk lists your newest items, with the work itself beside the list.
+
+| Tab | What it holds |
+| --- | --- |
+| Needs you | Approvals and questions waiting for you |
+| Finished | Results of finished tasks |
+| Problems | Tasks that failed, and budget notes |
+
+Pick an item to read the draft. Then choose **Approve**, **Ask for changes** or **Reject**. Changes are written in your own words. The next item takes its place. A failed task can be resumed from here.
+
+On a phone or in a narrow window, the work opens under its row.
+
+### Around the desk
+
+- **Running now** shows the tasks at work with their step rail, and appears only while there are some
+- **Coming up** lists the next tasks your schedules will start
+- **Spent this month** adds up every workspace you can see, with a bar for each of the last 30 days
+- **By workspace this month** splits that spend. On a phone it becomes your list of workspaces, with what waits in each
 
 ## The inbox
 
@@ -27,8 +44,10 @@ Below those you find the newest items waiting on you, the running tasks with the
 | --- | --- |
 | All | Everything, newest first |
 | Needs you | Approvals and questions that are still open |
-| Done | Results of finished tasks |
+| Finished | Results of finished tasks |
 | Problems | Tasks that failed, and budget notes |
+
+It works like the desk on Home: pick an item on the left, and read it and answer on the right. To approve several at once, choose **Select**, tick them, then **Approve**.
 
 Items are grouped by day, and **Show older** brings back earlier ones. Approvals and questions stay until someone answers them. Marking everything as read only clears results and problems.
 

@@ -7,7 +7,7 @@ look: computer
 words: "api routes endpoints rest reference http"
 ---
 
-These are the 248 routes a script or another system may need. The ones the app alone uses, such as its sign-in page, are left out. Read [Use the API](/docs/api-overview) first for signing in, errors and a full example.
+These are the 249 routes a script or another system may need. The ones the app alone uses, such as its sign-in page, are left out. Read [Use the API](/docs/api-overview) first for signing in, errors and a full example.
 
 - Send `Authorization: Bearer <token>` with every call that isn't open to anyone
 - **Needs** names the permission a token must have. Workspace routes also check your role in that workspace
@@ -358,6 +358,7 @@ These are the 248 routes a script or another system may need. The ones the app a
 
 | Route | What it does | Needs |
 | --- | --- | --- |
+| `PUT /v1/org/currency` | Set the organisation's currency. `rate` (units per dollar) replaces the published one from this month on; null goes back to it | `org:manage` |
 | `GET /v1/org/invites` | Open invitations | `member:manage` |
 | `POST /v1/org/invites` | Invite someone | `member:manage` |
 | `DELETE /v1/org/invites/:id` | Withdraw an invitation | `member:manage` |
@@ -453,6 +454,7 @@ These are the 248 routes a script or another system may need. The ones the app a
 
 | Route | What it does | Needs |
 | --- | --- | --- |
+| `GET /v1/currency` | The currency you and your organisation see money in, and the rate used. Amounts in the API stay in US dollars | Signed in |
 | `GET /v1/me` | Who you are and what you may do | Signed in |
 | `PATCH /v1/me` | Change your name or preferences | Signed in |
 | `GET /v1/me/notifications` | Your notification settings | Signed in |
@@ -472,6 +474,7 @@ These are the 248 routes a script or another system may need. The ones the app a
 | `GET /v1/live` | Check that the process responds without depending on PostgreSQL | Anyone |
 | `GET /v1/ready` | Check that the process can reach the migrated database | Anyone |
 | `GET /v1/realtime` | Changes as they happen, as server-sent events | Signed in |
+| `GET /v1/schedules/upcoming` | The next tasks that schedules will start, soonest first, across every workspace you can see (limit 1 to 20, default 5) | `workspace:read` |
 | `GET /v1/security/check` | The security check: risky connections, open webhooks, wide tokens, unused credentials and the server's settings | `org:manage` |
 | `GET /v1/task-type-gallery` | The template gallery: workflow files shipped with the server, to add to a workspace in one click | `workspace:read` |
 | `GET /v1/templates` | Workspace templates | Signed in |

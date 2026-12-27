@@ -81,6 +81,7 @@ Set these on the server and restart it. [How to change a setting](/docs/install-
 | `UBYSS_SIDECARS` | None | Commands that sidecar connections may start |
 | `UBYSS_MARKETPLACE_URL`, `UBYSS_MARKETPLACE_KEYS` | None | A signed list of modules, and the keys you trust |
 | `UBYSS_MCP_REGISTRY` | On | `off` hides the public directory of MCP servers |
+| `UBYSS_EXCHANGE_RATES` | On | `off` never reads exchange rates from the European Central Bank. [Owners can enter their own](/docs/budgets#your-currency) |
 | `UBYSS_LOCAL_MODELS` | On | `off` turns the built-in engine off |
 | `UBYSS_LOCAL_CONCURRENCY` | 1, or 2 with a GPU | Local calls at once |
 | `UBYSS_MODEL_DIRS` | None | More folders to look for models in |
